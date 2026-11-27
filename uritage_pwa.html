@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>URitage™ — Khám Phá Di Sản & Ẩm Thực Hà Nội Tự Túc</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Be Vietnam Pro (100% giao diện) + Quicksand (chỉ dùng cho nét bo tròn chuẩn logo SVG URitage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              DEFAULT: '#F8F4F4',
+              border: '#E6DFDF',
+              subtle: '#F1EBEB',
+            },
+            moss: {
+              soft: '#EDF2E9',
+              DEFAULT: '#385127',
+              dark: '#26381A',
+            },
+            terra: {
+              soft: '#FBF0EB',
+              DEFAULT: '#C55928',
+              hover: '#A6471D',
+            },
+            muted: '#5A6355',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Thống nhất font Be Vietnam Pro toàn bộ giao diện */
+    * {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      box-sizing: border-box;
+    }
+
+    /* Nét chữ bo tròn đồng điệu riêng cho SVG Logo chính thức URitage™ */
+    .uritage-logo-text {
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    body {
+      background-color: #EAE4E4;
+      color: #26381A;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Ẩn thanh cuộn nhưng vẫn cuộn mượt */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Header kính nhẹ trên nền kem ấm */
+    .uritage-header {
+      background: rgba(248, 244, 244, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Thanh điều hướng dọc dạng Liquid Glass chuẩn 3 tone thương hiệu */
+    .liquid-glass-dock {
+      background: rgba(248, 244, 244, 0.80);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(56, 81, 39, 0.18);
+      box-shadow:
+        0 10px 30px rgba(56, 81, 39, 0.14),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 2px rgba(197, 89, 40, 0.08);
+    }
+
+    .liquid-nav-active {
+      background: #C55928;
+      color: #FFFFFF;
+      box-shadow:
+        0 6px 14px -2px rgba(197, 89, 40, 0.42),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.35);
+    }
+
+    .liquid-nav-idle {
+      color: #385127;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(56, 81, 39, 0.10);
+    }
+
+    .liquid-nav-idle:hover {
+      background: #FFFFFF;
+      color: #26381A;
+    }
+
+    /* Hiệu ứng chấm chờ AI */
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot {
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    /* Hiệu ứng mở Modal & Toast */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-slide-up {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    /* Định dạng Markdown nhẹ trong khung AI */
+    .ai-markdown p { margin-bottom: 0.4rem; }
+    .ai-markdown p:last-child { margin-bottom: 0; }
+    .ai-markdown ul { list-style-type: disc; padding-left: 1.15rem; margin: 0.35rem 0; }
+    .ai-markdown li { margin-bottom: 0.2rem; }
+    .ai-markdown strong { font-weight: 700; color: #26381A; }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-0 md:py-5">
+
+  <!-- KHUNG ỨNG DỤNG DI ĐỘNG CHUẨN MAX-W-[430PX] CĂN GIỮA -->
+  <div id="appFrame" class="w-full max-w-[430px] mx-auto min-h-screen md:min-h-0 md:h-[900px] bg-cream md:rounded-[34px] shadow-2xl flex flex-col overflow-hidden relative border border-cream-border">
+
+    <!-- KHU VỰC THÔNG BÁO TOAST (KHÔNG DÙNG ALERT) -->
+    <div id="toastContainer" class="absolute top-16 left-3 right-3 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- HEADER CỐ ĐỊNH PHÍA TRÊN -->
+    <header class="uritage-header border-b border-cream-border px-3.5 py-2.5 flex items-center justify-between z-30 shrink-0">
+      <!-- Logo SVG chính thức URitage™ -->
+      <button onclick="app.showTab('explore')" aria-label="Trang chủ URitage" class="flex items-center gap-1 text-left focus:outline-none">
+        <div id="headerLogoSlot" class="flex items-center"></div>
+      </button>
+
+      <!-- Cụm tiện ích bên phải: Điểm thưởng, Reset Demo, Đăng nhập -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Huy hiệu điểm thưởng -->
+        <button onclick="app.showTab('journal'); app.setJournalSubTab('rewards')" title="Ví điểm thưởng URitage" class="flex items-center gap-1 px-2 py-1 rounded-xl bg-terra-soft border border-terra/25 text-terra text-[11px] font-extrabold hover:bg-terra hover:text-white transition">
+          <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 1L15.2 8.8L23 12L15.2 15.2L12 23L8.8 15.2L1 12L8.8 8.8L12 1Z"/></svg>
+          <span id="headerPoints">100</span>
+        </button>
+
+        <!-- Nút Reset Demo -->
+        <button onclick="app.openResetConfirm()" title="Đặt lại dữ liệu Demo" class="p-1.5 rounded-xl bg-white border border-cream-border text-moss hover:bg-moss-soft transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+
+        <!-- Nút Đăng nhập / Hồ sơ nhanh -->
+        <button id="authHeaderBtn" onclick="app.openAuthModal()" class="flex items-center gap-1 pl-1 pr-2.5 py-1 rounded-full bg-moss hover:bg-moss-dark text-cream text-[11px] font-bold transition shadow-sm">
+          <span id="headerAvatar" class="w-5 h-5 rounded-full bg-terra text-white text-[10px] font-extrabold flex items-center justify-center">U</span>
+          <span id="headerUserName" class="max-w-[56px] truncate">Đăng nhập</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KHUNG NỘI DUNG CHÍNH (TỰ ĐỘNG CHỪA LỀ PHẢI PR-[76PX] CHO LIQUID GLASS DOCK) -->
+    <main id="mainViewport" class="flex-1 overflow-y-auto no-scrollbar bg-cream pb-12 pr-[76px] transition-all duration-300 relative">
+
+      <!-- ============================================================== -->
+      <!-- TAB 1: KHÁM PHÁ (EXPLORE) -->
+      <!-- ============================================================== -->
+      <section id="tab-explore" class="p-3.5 space-y-3.5">
+
+        <!-- Banner đối tác B2B2C Khách sạn -->
+        <div class="bg-white border border-cream-border rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-moss shrink-0"></span>
+            <p class="text-[11px] font-semibold text-muted truncate">
+              QR Khách sạn B2B: <strong class="text-moss-dark">Hanoi Heritage Boutique</strong>
+            </p>
+          </div>
+          <button onclick="app.openPaymentModal('b2b')" class="text-[10px] font-extrabold bg-moss-soft text-moss px-2 py-0.5 rounded-lg shrink-0 hover:bg-moss hover:text-white transition">
+            Nhập mã QR
+          </button>
+        </div>
+
+        <!-- Thẻ Gợi ý Cá nhân hóa Top 3 theo Khảo sát 10 giây -->
+        <div class="bg-moss text-cream rounded-2xl p-4 relative overflow-hidden shadow-md space-y-3">
+          <!-- Ngôi sao 4 cánh chìm nhận diện thương hiệu -->
+          <svg class="absolute -right-5 -bottom-5 w-28 h-28 text-terra opacity-25 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M56 6 L64 38 L96 46 L64 56 L54 90 L44 58 L10 50 L44 40 Z" transform="rotate(-12 50 50)"/>
+          </svg>
+
+          <div class="flex items-center justify-between gap-2 relative z-10">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-terra text-white px-2.5 py-0.5 rounded-full">Gợi ý riêng cho bạn</span>
+            <button onclick="app.openQuickQuiz()" class="text-[11px] font-bold text-cream/90 hover:text-white underline">Làm lại khảo sát</button>
+          </div>
+
+          <div class="relative z-10">
+            <h2 id="recPrimaryHeadline" class="font-extrabold text-[15px] leading-snug text-white">
+              Top 3 hành trình hợp gu của bạn
+            </h2>
+            <p id="recPrefSummary" class="text-[11px] text-cream/80 mt-1 leading-relaxed">
+              Xuất phát từ Hồ Hoàn Kiếm • Nửa ngày • Đi 1 mình • Ngân sách Cân bằng
+            </p>
+          </div>
+
+          <!-- Top 3 tuyến chấm điểm khớp -->
+          <div id="top3Recommendations" class="space-y-1.5 relative z-10"></div>
+
+          <div class="flex items-center gap-2 pt-0.5 relative z-10">
+            <button onclick="app.showTab('active')" class="bg-terra hover:bg-terra-hover text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1.5">
+              <span>Mở ngay Chặng 1 miễn phí</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button onclick="app.showTab('ai')" class="bg-white/15 hover:bg-white/25 text-cream text-xs font-bold px-3 py-2 rounded-xl transition">
+              Hỏi AI
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc chủ đề & thời lượng (Xanh rêu & Cam đất nung) -->
+        <div class="bg-white border border-cream-border rounded-2xl p-3 space-y-2.5 shadow-sm">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-muted block mb-1.5">Chủ đề khám phá</span>
+            <div id="exploreThemePills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-muted block mb-1.5">Thời lượng dự kiến</span>
+            <div id="exploreDurationPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+        </div>
+
+        <!-- Thẻ Nổi Bật: Tuyến MVP 5 Chặng Phố Cổ -->
+        <div id="mvpTourCardWrap" class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-moss-dark">Tuyến MVP Trải Nghiệm Thật</h3>
+            <span class="text-[11px] font-extrabold text-terra">Chặng 1 Miễn phí</span>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-moss shadow-sm overflow-hidden">
+            <div class="bg-moss-soft px-4 py-3.5 border-b border-cream-border flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-[10px] font-extrabold bg-terra text-white px-2 py-0.5 rounded-md">MVP 5 CHẶNG</span>
+                  <span class="text-[10px] font-bold bg-white text-moss border border-moss/20 px-2 py-0.5 rounded-md">2.5 km đi bộ</span>
+                </div>
+                <h4 class="font-extrabold text-[15px] text-moss-dark leading-tight">Dấu ấn Phố Nghề & Vị Xưa Hà Nội</h4>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-white border border-moss/20 flex items-center justify-center text-terra shrink-0 shadow-sm">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 100 100">
+                  <path d="M56 6 L64 38 L96 46 L64 56 L54 90 L44 58 L10 50 L44 40 Z" transform="rotate(-12 50 50)"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-3.5 space-y-3">
+              <p class="text-xs text-muted leading-relaxed">
+                Lộ trình đi bộ 5 điểm thực tế Phố Cổ: <strong class="text-moss-dark">Ô Quan Chưởng → Đền Bạch Mã → Hội quán Phúc Kiến (Lãn Ông) → Phở / Bún chả gia truyền → Cà phê Di sản & Xưởng quà</strong>. Kèm Google Maps, Audio 2 phút song ngữ & giải đố tích điểm.
+              </p>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-cream border border-cream-border rounded-xl py-2 px-1">
+                  <div class="text-xs font-extrabold text-moss-dark">Nửa ngày</div>
+                  <div class="text-[10px] text-muted">4 – 5 tiếng</div>
+                </div>
+                <div class="bg-terra-soft border border-terra/25 rounded-xl py-2 px-1">
+                  <div class="text-xs font-extrabold text-terra">59K / $3.99</div>
+                  <div class="text-[10px] text-muted">Mở trọn 5 chặng</div>
+                </div>
+                <div class="bg-moss-soft border border-moss/20 rounded-xl py-2 px-1">
+                  <div class="text-xs font-extrabold text-moss">-30% Nhóm 3</div>
+                  <div class="text-[10px] text-muted">B2B Hotel Free</div>
+                </div>
+              </div>
+
+              <button onclick="app.showTab('active')" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-2.5 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                <span>Bắt đầu hành trình ngay</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danh sách Tuyến Mở Rộng (lọc theo pill) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-moss-dark">Các Tuyến Khám Phá Mở Rộng</h3>
+            <span id="filteredToursCount" class="text-[10px] font-bold text-muted">4 tuyến</span>
+          </div>
+          <div id="extendedToursList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Gói Upsell Mini-Workshop Thủ Công -->
+        <div class="space-y-2.5 pt-1">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-moss-dark">Mini-Workshop Thủ Công Bản Địa</h3>
+            <span class="text-[10px] font-extrabold bg-terra-soft text-terra border border-terra/25 px-2 py-0.5 rounded-md">Upsell 30–60p</span>
+          </div>
+          <div id="workshopsList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 2: HÀNH TRÌNH (5 CHẶNG THỰC TẾ PHỐ CỔ + GOOGLE MAPS ĐỘNG) -->
+      <!-- ============================================================== -->
+      <section id="tab-active" class="p-3.5 space-y-3.5 hidden">
+
+        <!-- Thẻ Tổng Quan Tiến Độ & Google Maps Động -->
+        <div class="bg-white rounded-2xl border border-cream-border shadow-sm p-3.5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-extrabold bg-moss-soft text-moss px-2 py-0.5 rounded-md mb-1">TUYẾN MVP PHỐ CỔ</span>
+              <h2 class="font-extrabold text-[15px] text-moss-dark leading-tight">Dấu ấn Phố Nghề & Vị Xưa Hà Nội</h2>
+              <p id="originDisplayText" class="text-[11px] text-muted mt-0.5">Xuất phát: Hồ Hoàn Kiếm, Hà Nội</p>
+            </div>
+            <span id="freemiumStatusBadge" class="text-[10px] font-extrabold bg-terra-soft text-terra border border-terra/25 px-2 py-1 rounded-xl shrink-0">Chặng 1 Free</span>
+          </div>
+
+          <!-- Thanh tiến độ 5 chặng màu cam đất nung -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-moss-dark">Tiến độ hoàn thành</span>
+              <span id="tourProgressLabel" class="text-terra font-extrabold">0/5 Chặng</span>
+            </div>
+            <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden border border-cream-border">
+              <div id="tourProgressBar" class="h-full bg-terra transition-all duration-500 rounded-full" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Khung Google Maps Iframe cập nhật động theo chặng -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-moss-dark flex items-center gap-1 truncate">
+                <svg class="w-3.5 h-3.5 text-terra shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                <span id="activeMapStopTitle" class="text-terra truncate">Chặng 1 — Ô Quan Chưởng</span>
+              </span>
+            </div>
+
+            <div class="w-full h-44 rounded-xl overflow-hidden border border-cream-border bg-cream">
+              <iframe
+                id="activeStopMapIframe"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=O+Quan+Chuong+Ha+Noi&t=&z=16&ie=UTF8&iwloc=&output=embed">
+              </iframe>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="app.openDirectionsToSelectedStop()" class="bg-terra hover:bg-terra-hover text-white text-[11px] font-extrabold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1 shadow-sm transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                Chỉ đường Google Maps
+              </button>
+              <button onclick="app.openFullRouteMaps()" class="bg-moss hover:bg-moss-dark text-white text-[11px] font-bold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                Cả lộ trình 5 chặng
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh chọn nhanh 5 chặng -->
+        <div id="stopSelectorPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+
+        <!-- Chi tiết chặng đang chọn -->
+        <div id="activeStopDetailCard" class="space-y-3"></div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 3: AI TRỢ LÝ — URITAGE AI CONCIERGE (GEMINI API THẬT) -->
+      <!-- ============================================================== -->
+      <section id="tab-ai" class="p-3.5 flex flex-col min-h-full space-y-3 hidden">
+
+        <!-- Header URitage AI Concierge -->
+        <div class="bg-moss text-cream rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-terra text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 100 100">
+                <path d="M56 6 L64 38 L96 46 L64 56 L54 90 L44 58 L10 50 L44 40 Z" transform="rotate(-12 50 50)"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-extrabold text-sm leading-tight text-white truncate">URitage AI Concierge</h2>
+              <p class="text-[10px] text-cream/80 truncate">Gemini API thật • Dữ liệu thực địa Hà Nội</p>
+            </div>
+          </div>
+          <button onclick="app.clearChatHistory()" class="text-[10px] font-bold bg-white/15 hover:bg-white/25 text-cream px-2.5 py-1.5 rounded-xl shrink-0 transition">
+            Làm mới
+          </button>
+        </div>
+
+        <!-- Công cụ Dịch Ảnh Thực Đơn / Biển Hiệu (Multimodal Vision) -->
+        <div class="bg-white border border-cream-border rounded-2xl p-3 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-moss-dark flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-terra" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Dịch Ảnh Thực Đơn / Biển Hiệu
+            </span>
+            <span class="text-[9px] font-extrabold bg-terra-soft text-terra px-1.5 py-0.5 rounded-md">Gemini Vision</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="flex-1 cursor-pointer bg-cream hover:bg-terra-soft border border-dashed border-moss/35 hover:border-terra rounded-xl px-3 py-2 text-center transition">
+              <input id="aiImageInput" type="file" accept="image/*" class="hidden" onchange="app.handleAiImageSelect(event)" />
+              <span class="text-[11px] font-bold text-moss-dark block">📷 Tải ảnh thực đơn / biển hiệu</span>
+            </label>
+            <button onclick="app.askMenuByText()" class="bg-moss hover:bg-moss-dark text-cream text-[11px] font-bold px-3 py-2 rounded-xl shrink-0 transition">
+              Giải mã món
+            </button>
+          </div>
+
+          <!-- Khung xem trước ảnh sắp gửi AI -->
+          <div id="aiImagePreviewWrap" class="hidden bg-cream border border-cream-border rounded-xl p-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img id="aiImagePreview" src="" alt="Ảnh thực đơn" class="w-11 h-11 rounded-lg object-cover border border-cream-border shrink-0" />
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-moss-dark truncate">Ảnh sẵn sàng phân tích</div>
+                <div class="text-[10px] text-muted">Dịch, giải thích văn hóa & giá hợp lý</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="app.sendAiImageAnalysis()" class="bg-terra hover:bg-terra-hover text-white text-[10px] font-extrabold px-2.5 py-1.5 rounded-lg">Phân tích</button>
+              <button onclick="app.clearAiImage()" class="text-muted hover:text-terra p-1 text-xs font-bold">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Nút Gợi Ý Nhanh (Quick Chips) chuẩn yêu cầu -->
+        <div class="space-y-1.5">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-muted">Gợi ý tình huống nhanh</span>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button onclick="app.sendQuickPrompt('Trời đang mưa ở Phố Cổ, gợi ý chỗ trú có chuyện hay')" class="text-[11px] font-semibold bg-white hover:bg-terra-soft border border-cream-border hover:border-terra/50 text-moss-dark px-3 py-2 rounded-xl text-left transition">
+              ☔ Trời đang mưa ở Phố Cổ, gợi ý chỗ trú có chuyện hay
+            </button>
+            <button onclick="app.sendQuickPrompt('Ăn phở/bún chả giá bao nhiêu là chuẩn?')" class="text-[11px] font-semibold bg-white hover:bg-terra-soft border border-cream-border hover:border-terra/50 text-moss-dark px-3 py-2 rounded-xl text-left transition">
+              🍜 Ăn phở/bún chả giá bao nhiêu là chuẩn?
+            </button>
+            <button onclick="app.sendQuickPrompt('Gợi ý lịch trình 2 tiếng quanh Hồ Gươm')" class="text-[11px] font-semibold bg-white hover:bg-terra-soft border border-cream-border hover:border-terra/50 text-moss-dark px-3 py-2 rounded-xl text-left transition">
+              🗺️ Gợi ý lịch trình 2 tiếng quanh Hồ Gươm
+            </button>
+            <button onclick="app.sendQuickPrompt('Dịch giúp mình món ăn đặc sản Hà Nội')" class="text-[11px] font-semibold bg-white hover:bg-terra-soft border border-cream-border hover:border-terra/50 text-moss-dark px-3 py-2 rounded-xl text-left transition">
+              🥢 Dịch giúp mình món ăn đặc sản Hà Nội
+            </button>
+          </div>
+        </div>
+
+        <!-- Lịch sử Chat -->
+        <div id="aiChatMessages" class="bg-white border border-cream-border rounded-2xl p-3 space-y-3 min-h-[250px] max-h-[360px] overflow-y-auto no-scrollbar shadow-inner"></div>
+
+        <!-- Khung nhập tin nhắn -->
+        <form onsubmit="app.handleAiFormSubmit(event)" class="bg-white border border-moss/30 rounded-2xl p-1.5 flex items-center gap-1.5 shadow-sm focus-within:border-terra focus-within:ring-2 focus-within:ring-terra/15">
+          <input
+            id="aiChatInput"
+            type="text"
+            placeholder="Hỏi về di sản, giá quán ăn, lịch trình, Local Buddy..."
+            class="flex-1 text-xs px-2.5 py-2 outline-none bg-transparent text-moss-dark placeholder:text-muted/70"
+          />
+          <button id="aiSendBtn" type="submit" class="bg-terra hover:bg-terra-hover disabled:opacity-40 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shrink-0">
+            Gửi
+          </button>
+        </form>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 4: LOCALS — URITAGE LOCALS (BẠN ĐỒNG HÀNH BẢN ĐỊA 18+) -->
+      <!-- ============================================================== -->
+      <section id="tab-locals" class="p-3.5 space-y-3.5 hidden">
+
+        <!-- Banner Định Vị Pháp Lý Tuân Thủ Luật Du Lịch 2017 -->
+        <div class="bg-white border-l-4 border-terra border-y border-r border-cream-border rounded-2xl p-3.5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-terra bg-terra-soft px-2 py-0.5 rounded-md">Tuân thủ Luật Du lịch 2017</span>
+            <span class="text-[10px] font-extrabold text-moss">✓ 100% SV 18+ Xác minh</span>
+          </div>
+          <h2 class="font-extrabold text-sm text-moss-dark">URitage Locals — Cultural Exchange Companion 18+</h2>
+          <p class="text-[11px] text-muted leading-relaxed">
+            Bạn đồng hành giao lưu văn hóa & đời sống bản địa (sinh viên đại học 18+ đã xác minh CCCD & Thẻ SV). Không thay thế hướng dẫn viên có thẻ bên trong các di tích có quy định riêng.
+          </p>
+        </div>
+
+        <!-- Sub-tabs: Tìm Local Buddy / Đăng ký làm Buddy -->
+        <div class="grid grid-cols-2 gap-1.5 bg-cream-subtle border border-cream-border p-1 rounded-2xl">
+          <button id="localsSubBtn-find" onclick="app.setLocalsSubTab('find')" class="py-2 px-2 rounded-xl text-xs font-extrabold bg-moss text-cream shadow-sm transition">
+            Tìm Local Buddy
+          </button>
+          <button id="localsSubBtn-apply" onclick="app.setLocalsSubTab('apply')" class="py-2 px-2 rounded-xl text-xs font-bold text-moss hover:text-moss-dark transition">
+            Đăng ký (Miễn phí)
+          </button>
+        </div>
+
+        <!-- SUB-TAB A: TÌM LOCAL BUDDY -->
+        <div id="localsPanel-find" class="space-y-3.5">
+
+          <!-- Lịch hẹn đã xác nhận kèm nút Check-in gặp mặt & SOS -->
+          <div id="activeBuddyBookingsContainer" class="space-y-2.5"></div>
+
+          <!-- Bộ lọc khách quan: Chuyên môn & Ngôn ngữ (không lọc nhân khẩu học) -->
+          <div class="bg-white border border-cream-border rounded-2xl p-3 space-y-2.5 shadow-sm">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-muted block mb-1.5">Chuyên môn đồng hành</span>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="app.setBuddyFilter('specialty', 'all')" data-bf-spec="all" class="bf-spec-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-moss text-cream shrink-0">Tất cả</button>
+                <button onclick="app.setBuddyFilter('specialty', 'food')" data-bf-spec="food" class="bf-spec-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-moss-soft text-moss shrink-0">Ẩm thực đường phố</button>
+                <button onclick="app.setBuddyFilter('specialty', 'history')" data-bf-spec="history" class="bf-spec-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-moss-soft text-moss shrink-0">Lịch sử & Kiến trúc</button>
+                <button onclick="app.setBuddyFilter('specialty', 'craft')" data-bf-spec="craft" class="bf-spec-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-moss-soft text-moss shrink-0">Nghệ thuật & Thủ công</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-muted block mb-1.5">Ngôn ngữ giao tiếp</span>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="app.setBuddyFilter('lang', 'all')" data-bf-lang="all" class="bf-lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-terra text-white shrink-0">Tất cả</button>
+                <button onclick="app.setBuddyFilter('lang', 'en')" data-bf-lang="en" class="bf-lang-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream border border-cream-border text-moss shrink-0">Tiếng Anh</button>
+                <button onclick="app.setBuddyFilter('lang', 'vi')" data-bf-lang="vi" class="bf-lang-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream border border-cream-border text-moss shrink-0">Tiếng Việt</button>
+                <button onclick="app.setBuddyFilter('lang', 'bilingual')" data-bf-lang="bilingual" class="bf-lang-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream border border-cream-border text-moss shrink-0">Song ngữ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Hồ sơ sinh viên 18+ -->
+          <div id="buddiesList" class="space-y-3"></div>
+        </div>
+
+        <!-- SUB-TAB B: ĐĂNG KÝ LÀM LOCAL BUDDY (MIỄN PHÍ 100%) -->
+        <div id="localsPanel-apply" class="space-y-3.5 hidden">
+          <div class="bg-moss-soft border border-moss/25 rounded-2xl p-3.5 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase bg-moss text-cream px-2 py-0.5 rounded-md">Miễn phí 100% lệ phí dự tuyển</span>
+            <h3 class="font-extrabold text-sm text-moss-dark">Trở thành URitage Local Buddy (18+)</h3>
+            <p class="text-[11px] text-moss leading-relaxed">
+              Không thu bất kỳ khoản phí đầu vào nào từ sinh viên. Bạn nhận trực tiếp <strong>75% giá trị buổi đồng hành (~338K – 412K/buổi)</strong>, rèn giao tiếp và được bảo trợ an toàn bởi nền tảng.
+            </p>
+          </div>
+
+          <form id="buddyApplyForm" onsubmit="app.submitBuddyApplication(event)" class="bg-white border border-cream-border rounded-2xl p-4 space-y-3.5 shadow-sm">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-moss-dark border-b border-cream-border pb-2">1. Hồ sơ sinh viên ứng tuyển</h4>
+
+            <div class="space-y-2.5">
+              <div>
+                <label class="text-[11px] font-bold text-moss-dark block mb-1">Họ và tên đầy đủ *</label>
+                <input id="applyName" required type="text" placeholder="VD: Nguyễn Minh Châu" class="w-full text-xs px-3 py-2 rounded-xl border border-cream-border bg-cream/40 focus:border-terra outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-bold text-moss-dark block mb-1">Trường Đại học *</label>
+                  <input id="applySchool" required type="text" placeholder="ĐH KHXH&NV..." class="w-full text-xs px-3 py-2 rounded-xl border border-cream-border bg-cream/40 focus:border-terra outline-none" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-moss-dark block mb-1">Năm học *</label>
+                  <select id="applyYear" class="w-full text-xs px-2.5 py-2 rounded-xl border border-cream-border bg-white outline-none">
+                    <option value="Năm 1">Sinh viên Năm 1</option>
+                    <option value="Năm 2" selected>Sinh viên Năm 2</option>
+                    <option value="Năm 3">Sinh viên Năm 3</option>
+                    <option value="Năm 4">Sinh viên Năm 4</option>
+                  </select>
+                </div>
+              </div>
+              <label class="flex items-start gap-2 bg-cream border border-cream-border rounded-xl p-2.5 cursor-pointer">
+                <input id="applyAgeConfirm" type="checkbox" required class="mt-0.5 accent-[#C55928] w-4 h-4 shrink-0" />
+                <span class="text-[11px] text-moss-dark leading-snug">
+                  Tôi xác nhận <strong>đủ 18 tuổi trở lên</strong>, sẵn sàng xác minh CCCD + Thẻ sinh viên và tuân thủ Quy tắc an toàn không gian công cộng của URitage™.
+                </span>
+              </label>
+            </div>
+
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-moss-dark border-b border-cream-border pb-2 pt-1">2. Bài Test Đầu Vào (4 câu • Đạt từ 3/4)</h4>
+            <div id="buddyTestQuestions" class="space-y-3"></div>
+
+            <button type="submit" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-3 rounded-xl shadow transition">
+              Nộp Hồ Sơ & Chấm Điểm Tức Thì
+            </button>
+          </form>
+
+          <div id="buddyApplyResult" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 5: NHẬT KÝ & ĐỔI QUÀ B2B -->
+      <!-- ============================================================== -->
+      <section id="tab-journal" class="p-3.5 space-y-3.5 hidden">
+
+        <!-- Sub-tabs: Nhật ký / Ví điểm & Quà B2B -->
+        <div class="grid grid-cols-2 gap-1.5 bg-cream-subtle border border-cream-border p-1 rounded-2xl">
+          <button id="journalSubBtn-scrapbook" onclick="app.setJournalSubTab('scrapbook')" class="py-2 px-2 rounded-xl text-xs font-extrabold bg-moss text-cream shadow-sm transition">
+            Nhật ký (Scrapbook)
+          </button>
+          <button id="journalSubBtn-rewards" onclick="app.setJournalSubTab('rewards')" class="py-2 px-2 rounded-xl text-xs font-bold text-moss hover:text-moss-dark transition">
+            Ví điểm & Đổi quà
+          </button>
+        </div>
+
+        <!-- SUB-TAB A: NHẬT KÝ HÀNH TRÌNH (DIGITAL SCRAPBOOK) -->
+        <div id="journalPanel-scrapbook" class="space-y-3.5">
+          <div class="bg-white border border-cream-border rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-sm text-moss-dark">Nhật Ký Di Sản URitage™</h2>
+              <p class="text-[11px] text-muted">Bộ bưu thiếp hành trình mang dấu ấn cá nhân</p>
+            </div>
+            <button onclick="app.copyScrapbookShare()" class="bg-terra hover:bg-terra-hover text-white text-[11px] font-extrabold px-3 py-2 rounded-xl shadow-sm transition shrink-0">
+              Chép #URitageHanoi
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-moss text-cream rounded-xl p-2.5 text-center shadow-sm">
+              <div id="sbStopsCount" class="text-base font-extrabold text-white">0/5</div>
+              <div class="text-[10px] text-cream/80">Chặng Check-in</div>
+            </div>
+            <div class="bg-moss text-cream rounded-xl p-2.5 text-center shadow-sm">
+              <div id="sbPointsCount" class="text-base font-extrabold text-[#F59E6C]">100</div>
+              <div class="text-[10px] text-cream/80">Điểm Thưởng</div>
+            </div>
+            <div class="bg-moss text-cream rounded-xl p-2.5 text-center shadow-sm">
+              <div id="sbTagsCount" class="text-base font-extrabold text-white">0</div>
+              <div class="text-[10px] text-cream/80">Thẻ Cảm Xúc</div>
+            </div>
+          </div>
+
+          <div id="scrapbookCardsList" class="space-y-3"></div>
+        </div>
+
+        <!-- SUB-TAB B: VÍ ĐIỂM THƯỞNG & QUÀ ĐỐI TÁC B2B -->
+        <div id="journalPanel-rewards" class="space-y-3.5 hidden">
+          <!-- Thẻ Ví điểm nền xanh rêu đậm #385127, chữ kem sáng #F8F4F4, số điểm cam #C55928 -->
+          <div class="bg-moss text-cream rounded-2xl p-4 shadow-md space-y-3 relative overflow-hidden">
+            <svg class="absolute -right-4 -top-4 w-24 h-24 text-terra opacity-25 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M56 6 L64 38 L96 46 L64 56 L54 90 L44 58 L10 50 L44 40 Z" transform="rotate(-12 50 50)"/>
+            </svg>
+
+            <div class="flex items-center justify-between relative z-10">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-cream/80">Ví Điểm URitage™</span>
+              <span class="text-[10px] font-bold bg-terra text-white px-2.5 py-0.5 rounded-full">Quà tài trợ B2B</span>
+            </div>
+
+            <div class="flex items-baseline gap-2 bg-cream rounded-2xl px-3.5 py-2.5 border border-cream-border relative z-10">
+              <span id="walletPointsValue" class="text-3xl font-extrabold text-terra">100</span>
+              <span class="text-xs font-bold text-moss">điểm khả dụng</span>
+            </div>
+
+            <!-- Tiến độ Chứng nhận điện tử URitage™ -->
+            <div class="bg-moss-dark/65 border border-white/15 rounded-xl p-3 space-y-1.5 relative z-10">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-cream">Chứng nhận điện tử URitage™</span>
+                <span id="certProgressText" class="font-extrabold text-[#F59E6C]">0/5 chặng</span>
+              </div>
+              <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+                <div id="certProgressBar" class="h-full bg-terra transition-all duration-500" style="width: 0%;"></div>
+              </div>
+              <button id="viewCertBtn" onclick="app.openCertificateModal()" class="hidden w-full mt-1.5 bg-terra hover:bg-terra-hover text-white font-extrabold text-[11px] py-2 rounded-lg transition shadow">
+                🎖️ Mở Chứng Nhận Điện Tử URitage™
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Phần quà đối tác B2B -->
+          <div class="space-y-2.5">
+            <h3 class="font-extrabold text-sm text-moss-dark">Quà Lưu Niệm & Ưu Đãi Đối Tác B2B</h3>
+            <div id="rewardsCatalogList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Danh sách mã quà đã đổi -->
+          <div class="space-y-2 pt-1">
+            <h3 class="font-extrabold text-xs uppercase tracking-wider text-muted">Mã Quà Đã Đổi (URT-HN-2026)</h3>
+            <div id="redeemedVouchersList" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- THANH ĐIỀU HƯỚNG DỌC DẠNG LIQUID GLASS (BÊN PHẢI, CÁCH ĐÁY 80PX) -->
+    <!-- ============================================================== -->
+    <nav id="verticalNavDock" aria-label="Điều hướng ứng dụng URitage" class="liquid-glass-dock fixed md:absolute right-2.5 bottom-20 z-30 p-1.5 rounded-[28px] flex flex-col items-center gap-1.5 transition-all duration-300">
+      <!-- Nút Thu Gọn / Mở Rộng -->
+      <button onclick="app.toggleNavDock()" title="Thu gọn / Mở rộng thanh điều hướng" class="w-12 h-7 rounded-full flex items-center justify-center text-moss hover:text-terra hover:bg-white/80 transition active:scale-95">
+        <svg id="navToggleIcon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <!-- 5 Tab dọc -->
+      <div id="navItemsWrap" class="flex flex-col items-center gap-1.5">
+        <button onclick="app.showTab('explore')" id="nav-explore" class="liquid-nav-active w-[54px] py-2 px-1 rounded-[20px] flex flex-col items-center justify-center gap-0.5 font-bold transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span class="text-[8.5px] leading-tight">Khám phá</span>
+        </button>
+
+        <button onclick="app.showTab('active')" id="nav-active" class="liquid-nav-idle w-[54px] py-2 px-1 rounded-[20px] flex flex-col items-center justify-center gap-0.5 font-semibold transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span class="text-[8.5px] leading-tight">Hành trình</span>
+        </button>
+
+        <button onclick="app.showTab('ai')" id="nav-ai" class="liquid-nav-idle w-[54px] py-2 px-1 rounded-[20px] flex flex-col items-center justify-center gap-0.5 font-semibold transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          <span class="text-[8.5px] leading-tight">AI Trợ lý</span>
+        </button>
+
+        <button onclick="app.showTab('locals')" id="nav-locals" class="liquid-nav-idle w-[54px] py-2 px-1 rounded-[20px] flex flex-col items-center justify-center gap-0.5 font-semibold transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="text-[8.5px] leading-tight">Locals</span>
+        </button>
+
+        <button onclick="app.showTab('journal')" id="nav-journal" class="liquid-nav-idle w-[54px] py-2 px-1 rounded-[20px] flex flex-col items-center justify-center gap-0.5 font-semibold transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V6a2 2 0 10-2 2h2zm0 13C10.832 21 4 17.76 4 12V5l8-3 8 3v7c0 5.76-6.832 9-8 9z"/></svg>
+          <span class="text-[8.5px] leading-tight text-center">Quà & Ký</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ============================================================== -->
+    <!-- CÁC HỘP THOẠI (MODALS) -->
+    <!-- ============================================================== -->
+
+    <!-- MODAL 1: KHẢO SÁT NHANH 10 GIÂY (ZERO-FRICTION 3 BƯỚC) -->
+    <div id="quickQuizModal" class="absolute inset-0 bg-moss-dark/60 backdrop-blur-sm z-50 flex items-end md:items-center justify-center p-0 md:p-4 hidden">
+      <div class="bg-cream w-full rounded-t-3xl md:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-cream-border anim-slide-up">
+        <div class="bg-white px-4 py-3.5 border-b border-cream-border flex items-center justify-between gap-2">
+          <div>
+            <div id="onboardingLogoSlot" class="mb-0.5"></div>
+            <p class="text-[10px] font-bold text-muted">Khảo sát 10 giây • Tự do chọn gu Hà Nội của riêng bạn</p>
+          </div>
+          <button onclick="app.skipQuickQuiz()" class="text-[11px] font-extrabold text-terra bg-terra-soft hover:bg-terra hover:text-white border border-terra/25 px-2.5 py-1.5 rounded-xl transition shrink-0">
+            Bỏ qua & Xem Chặng 1
+          </button>
+        </div>
+
+        <div id="quickQuizBody" class="p-4 overflow-y-auto space-y-4"></div>
+
+        <div class="px-4 py-3 border-t border-cream-border bg-white flex items-center justify-between">
+          <button id="qqPrevBtn" onclick="app.prevQuickQuiz()" class="text-xs font-bold text-moss px-3 py-2 rounded-xl hover:bg-moss-soft disabled:opacity-30">Quay lại</button>
+          <span id="qqIndicator" class="text-[11px] font-extrabold text-muted">Bước 1 / 3</span>
+          <button id="qqNextBtn" onclick="app.nextQuickQuiz()" class="bg-terra hover:bg-terra-hover text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow transition">Tiếp tục</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: ĐĂNG NHẬP NHANH GOOGLE / FACEBOOK (MÔ PHỎNG OAUTH) -->
+    <div id="authModal" class="absolute inset-0 bg-moss-dark/60 backdrop-blur-sm z-50 flex items-end justify-center hidden">
+      <div id="authModalContent" class="bg-cream w-full rounded-t-3xl p-5 space-y-4 shadow-2xl border-t border-cream-border anim-slide-up"></div>
+    </div>
+
+    <!-- MODAL 3: MỞ KHÓA FREEMIUM (59K / NHÓM 3 -30% / B2B HOTEL QR MIỄN PHÍ) -->
+    <div id="paymentModal" class="absolute inset-0 bg-moss-dark/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 space-y-3.5 text-center shadow-2xl border border-cream-border relative anim-slide-up">
+        <button onclick="app.closeModal('paymentModal')" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-cream text-moss hover:text-moss-dark font-bold text-xs">✕</button>
+        <span class="inline-block text-[10px] font-extrabold uppercase bg-terra-soft text-terra px-2.5 py-1 rounded-full">Mở khóa trọn bộ 5 chặng MVP</span>
+        <h3 class="font-extrabold text-base text-moss-dark">Chọn phương thức mở khóa</h3>
+
+        <!-- 3 Gói: Vé lẻ / Nhóm 3 / B2B Hotel Free -->
+        <div class="grid grid-cols-3 gap-1.5 text-left">
+          <button id="pkgSoloBtn" onclick="app.selectPaymentPlan('solo')" class="p-2 rounded-2xl border-2 border-terra bg-terra-soft transition">
+            <div class="text-[10px] font-bold text-terra">Vé lẻ</div>
+            <div class="text-xs font-extrabold text-moss-dark mt-0.5">59.000đ</div>
+            <div class="text-[9px] text-muted">1 người</div>
+          </button>
+          <button id="pkgGroupBtn" onclick="app.selectPaymentPlan('group')" class="p-2 rounded-2xl border border-cream-border bg-cream/50 transition">
+            <div class="text-[10px] font-extrabold text-moss">Nhóm 3</div>
+            <div class="text-xs font-extrabold text-moss-dark mt-0.5">123.900đ</div>
+            <div class="text-[9px] text-terra font-bold">Giảm 30%</div>
+          </button>
+          <button id="pkgB2bBtn" onclick="app.selectPaymentPlan('b2b')" class="p-2 rounded-2xl border border-cream-border bg-cream/50 transition">
+            <div class="text-[10px] font-extrabold text-moss">Hotel QR</div>
+            <div class="text-xs font-extrabold text-moss-dark mt-0.5">Miễn phí</div>
+            <div class="text-[9px] text-muted">Đối tác B2B</div>
+          </button>
+        </div>
+
+        <!-- Khu vực VietQR (cho Solo / Group) -->
+        <div id="vietQrBox" class="bg-cream border border-cream-border rounded-2xl p-3 inline-block">
+          <svg class="w-32 h-32 mx-auto" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="#FFFFFF"/>
+            <rect x="6" y="6" width="24" height="24" fill="#385127"/>
+            <rect x="10" y="10" width="16" height="16" fill="#FFFFFF"/>
+            <rect x="13" y="13" width="10" height="10" fill="#C55928"/>
+            <rect x="70" y="6" width="24" height="24" fill="#385127"/>
+            <rect x="74" y="10" width="16" height="16" fill="#FFFFFF"/>
+            <rect x="77" y="13" width="10" height="10" fill="#C55928"/>
+            <rect x="6" y="70" width="24" height="24" fill="#385127"/>
+            <rect x="10" y="74" width="16" height="16" fill="#FFFFFF"/>
+            <rect x="13" y="77" width="10" height="10" fill="#C55928"/>
+            <rect x="38" y="12" width="8" height="8" fill="#385127"/>
+            <rect x="50" y="18" width="12" height="6" fill="#385127"/>
+            <rect x="36" y="34" width="28" height="8" fill="#385127"/>
+            <rect x="14" y="40" width="14" height="16" fill="#385127"/>
+            <rect x="42" y="48" width="16" height="16" fill="#C55928"/>
+            <rect x="70" y="38" width="18" height="10" fill="#385127"/>
+            <rect x="38" y="72" width="24" height="14" fill="#385127"/>
+            <rect x="72" y="66" width="16" height="22" fill="#385127"/>
+          </svg>
+          <div id="vietQrTransferNote" class="text-[10px] font-extrabold text-moss-dark mt-1.5">VietQR • CK: <span class="text-terra">URT59K-SOLO</span></div>
+        </div>
+
+        <!-- Khu vực nhập mã B2B Hotel QR -->
+        <div id="b2bHotelBox" class="hidden bg-moss-soft border border-moss/25 rounded-2xl p-3 text-left space-y-2">
+          <div class="text-[11px] font-extrabold text-moss-dark">Mã quà tặng từ Khách sạn / Hostel đối tác</div>
+          <input id="b2bCodeInput" type="text" value="URT-HOTEL-FREE" class="w-full text-xs font-extrabold uppercase px-3 py-2 rounded-xl border border-moss/30 bg-white text-moss-dark outline-none" />
+          <p class="text-[10px] text-muted">Mặc định demo: <strong>URT-HOTEL-FREE</strong> (tài trợ bởi Hanoi Heritage Boutique Hotel).</p>
+        </div>
+
+        <button id="paymentConfirmBtn" onclick="app.confirmTourPayment()" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-3 rounded-xl shadow transition">
+          ✓ Xác nhận chuyển khoản (Demo)
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL 4: ĐẶT LỊCH URITAGE LOCAL BUDDY -->
+    <div id="buddyBookingModal" class="absolute inset-0 bg-moss-dark/70 backdrop-blur-sm z-50 flex items-end md:items-center justify-center p-0 md:p-4 hidden">
+      <div id="buddyBookingContent" class="bg-white w-full max-w-sm rounded-t-3xl md:rounded-3xl p-5 space-y-3.5 max-h-[88vh] overflow-y-auto shadow-2xl anim-slide-up"></div>
+    </div>
+
+    <!-- MODAL 5: ĐỔI QUÀ QR / CHỨNG NHẬN / BÁO CẬP NHẬT / RESET / SOS -->
+    <div id="genericModal" class="absolute inset-0 bg-moss-dark/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div id="genericModalContent" class="bg-white w-full max-w-xs rounded-3xl p-5 space-y-3.5 text-center shadow-2xl border border-cream-border anim-slide-up"></div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- LOGIC ỨNG DỤNG URITAGE™ & KẾT NỐI GEMINI API THẬT -->
+  <!-- ============================================================== -->
+  <script>
+    /**
+     * CẤU HÌNH GEMINI API THẬT (Để trống apiKey để môi trường Canvas tự cấp lúc chạy)
+     */
+    const GEMINI_API_KEY = "";
+    const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+
+    /**
+     * HÀM TẠO LOGO SVG CHÍNH THỨC URitage™ (CHUẨN NHẬN DIỆN 3 TONE MÀU)
+     * - Chữ "URit" & "ge" nét bo tròn hiện đại màu xanh rêu #385127 (hoặc kem #F8F4F4 trên nền đậm)
+     * - Chữ "a" thay bằng ngôi sao 4 cánh nghiêng màu cam đất nung #C55928
+     * - Ký hiệu "TM" nhỏ góc trên bên phải chữ "e" màu #C55928
+     */
+    function createUritageLogoSvg(height = 30, onDark = false) {
+      const textColor = onDark ? '#F8F4F4' : '#385127';
+      const starColor = '#C55928';
+      const width = Math.round(height * 4.4);
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 220 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="URitage™">
+          <text x="2" y="38" fill="${textColor}" font-size="38" class="uritage-logo-text">URit</text>
+          <g transform="translate(86, 8) rotate(-13 18 18)">
+            <path d="M18 1 L22.8 13.2 L35 18 L22.8 22.8 L18 35 L13.2 22.8 L1 18 L13.2 13.2 Z" fill="${starColor}" />
+          </g>
+          <text x="123" y="38" fill="${textColor}" font-size="38" class="uritage-logo-text">ge</text>
+          <text x="174" y="17" fill="${starColor}" font-size="9.5" font-weight="700" font-family="'Be Vietnam Pro', sans-serif">TM</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * SYSTEM PROMPT RAG CHO URITAGE AI CONCIERGE (KHÓA DỮ LIỆU THỰC ĐỊA HÀ NỘI)
+     */
+    const URITAGE_SYSTEM_PROMPT = `Bạn là "URitage AI Concierge" — Trợ lý Di sản & Ẩm thực thực địa chính thức của ứng dụng URitage™ tại Hà Nội.
+NGUYÊN TẮC BẮT BUỘC:
+1. Chỉ ưu tiên trả lời dựa trên kho dữ liệu thực địa đã kiểm chứng của URitage™ tại Hà Nội:
+   - TUYẾN MVP PHỐ CỔ "Dấu ấn Phố Nghề & Vị Xưa Hà Nội" (5 chặng đi bộ 2.5km, Chặng 1 miễn phí, mở khóa trọn 5 chặng 59.000đ/$3.99, nhóm 3 giảm 30%, khách sạn đối tác B2B QR miễn phí):
+     (1) Ô Quan Chưởng (đầu phố Hàng Chiếu) — cửa ô duy nhất còn nguyên vẹn (1749), có bia đá Tổng đốc Hoàng Diệu năm 1881 cấm binh lính sách nhiễu dân; mở tự do, đẹp nhất 6:30–8:00.
+     (2) Đền Bạch Mã (76 Hàng Buồm) — Trấn Đông Thăng Long, thờ thần Long Đỗ & truyền thuyết ngựa trắng năm 1010, mái vỏ cua cổ; miễn phí vé, mặc kín đáo, không mua hương dạo ngoài cổng.
+     (3) Hội quán Phúc Kiến / Phố Lãn Ông (40 Lãn Ông, Hàng Bồ, Hoàn Kiếm) — di sản kiến trúc Hoa-Việt giao thoa giữa lòng phố thuốc Bắc trăm năm (nay gắn liền với không gian Trường Tiểu học Hồng Hà), mang nhiều tầng ký ức cộng đồng Hoa kiều và đô thị Hà Nội. Gần đó là khu phố nghề Hàng Bồ – Lãn Ông thơm mùi thảo mộc.
+     (4) Phở / Bún chả gia truyền bản địa: Phở Bát Đàn (49 Bát Đàn: 55k–65k/bát, tự xếp hàng & trả tiền trước) hoặc Bún chả Hàng Quạt / Hàng Mành (45k–60k/suất thịt nướng than hoa + nước mắm đu đủ xanh). Mẹo tránh chặt chém: luôn hỏi giá niêm yết trước khi gọi thêm nem cua bể (15k–20k/chiếc) hoặc trà đá (5k).
+     (5) Tiệm Cà phê Di sản & Xưởng quà thủ công: Cà phê Giảng (39 Nguyễn Hữu Huân, Cà phê Trứng từ 1946: 35k–45k/ly) kết hợp Xưởng Gốm Phố Cổ (Hàng Bông) & Không gian Giấy Dó (50 Đào Duy Từ) — điểm đổi quà đối tác B2B.
+   - CHỖ TRÚ MƯA PHỐ CỔ CÓ CHUYỆN HAY (ngân sách gọn 50k–150k):
+     + Trung tâm Giao lưu Văn hóa Phố Cổ (50 Đào Duy Từ) — triển lãm di sản & nghề thủ công, trú mưa lý tưởng.
+     + Tiệm Cà phê Di sản trong nhà (Cà phê Giảng 39 Nguyễn Hữu Huân, Café Đinh 13 Đinh Tiên Hoàng nhìn ra Hồ Gươm, Loading T 8 Chân Cầm trong biệt thự Pháp cổ: 40k–60k).
+     + Bảo tàng Phụ nữ Việt Nam (36 Lý Thường Kiệt, vé 40k) & Bảo tàng Lịch sử Quốc gia (1 Tràng Tiền, vé 40k).
+   - LỊCH TRÌNH 2 TIẾNG QUANH HỒ GƯƠM: Đền Ngọc Sơn & Cầu Thê Húc (30p) → Đi bộ dọc Đinh Tiên Hoàng nghe chuyện Tháp Rùa & Bưu điện Hà Nội (25p) → Rẽ vào Café Đinh tầng 2 uống Cà phê Trứng ngắm hồ (35p) → Ghé phố sách/xưởng quà thủ công quanh Hàng Bông hoặc Đình Kim Ngân Hàng Bạc (30p).
+   - MINI-WORKSHOP THỦ CÔNG (Upsell 30–60p): Làm gốm Bát Tràng mini (250k), In tranh Đông Hồ giấy Dó (280k), Pha Cà phê Trứng 1946 (320k).
+   - URITAGE LOCALS (18+): Bạn đồng hành giao lưu văn hóa & đời sống bản địa (Cultural Exchange Companion tuân thủ Luật Du lịch 2017 — 100% sinh viên đại học 18+ xác minh CCCD & Thẻ SV). Giá minh bạch 450.000đ–550.000đ/buổi 3–4 tiếng cho 1–3 khách (75% trực tiếp cho sinh viên, 25% nền tảng & bảo trợ an toàn).
+2. PHONG CÁCH TRẢ LỜI: Ngắn gọn, có gạch đầu dòng dễ đọc trên điện thoại, luôn ghi rõ giá VNĐ hợp lý và mẹo tránh chặt chém. Nếu người dùng gửi ảnh thực đơn/biển hiệu: dịch sang tiếng Việt/Anh, giải thích nguyên liệu, ý nghĩa văn hóa và khung giá chuẩn tại Hà Nội.`;
+
+    /**
+     * DỮ LIỆU 5 CHẶNG THỰC TẾ PHỐ CỔ HÀ NỘI (TUYẾN MVP URITAGE™)
+     */
+    const MVP_STOPS = [
+      {
+        id: 1,
+        shortName: 'Ô Quan Chưởng',
+        title: 'Chặng 1: Ô Quan Chưởng (Đông Hà Môn)',
+        address: 'Đầu phố Hàng Chiếu, Hoàn Kiếm, Hà Nội',
+        lat: 21.0366,
+        lng: 105.8524,
+        mapsQuery: 'O+Quan+Chuong+Ha+Noi',
+        free: true,
+        openHours: 'Mở cửa tự do 24/7 (Đẹp nhất 6:30 – 8:00)',
+        refPrice: 'Miễn phí tham quan',
+        audioDurationSec: 120,
+        transcriptVi: 'Ô Quan Chưởng là cửa ô duy nhất còn nguyên vẹn của kinh thành Thăng Long xưa, dựng năm 1749 đời vua Lê Hiển Tông. Ba vòm cửa gạch vồ cỡ lớn cùng tầng vọng lầu trên đỉnh từng là cửa ngõ giao thương đón thuyền bè từ sông Hồng tiến vào 36 phố phường.',
+        transcriptEn: 'O Quan Chuong is the sole surviving ancient gate of Thang Long citadel, erected in 1749. Its three large brick arches and watchtower once controlled merchant boats entering Hanoi’s 36 Guild Streets from the Red River.',
+        localTip: 'Đứng gọn trên vỉa hè khi chụp ảnh vì nút giao Hàng Chiếu – Đào Duy Từ rất đông xe buổi sáng. Đi bộ tham quan hoàn toàn miễn phí, không cần trả tiền cho người tự nhận trông chỗ chụp ảnh.',
+        quiz: {
+          question: 'Hãy quan sát tấm bia đá gắn bên vòm cửa chính (năm 1881) do Tổng đốc Hoàng Diệu ban hành — nội dung tấm bia quy định điều gì?',
+          options: [
+            'A. Quy định giờ đóng cổng thành buổi tối',
+            'B. Cấm binh lính gác cửa ô sách nhiễu, vòi tiền người dân buôn bán',
+            'C. Biểu thuế thuyền bè cập bến sông Hồng',
+            'D. Danh sách thương nhân quyên góp sửa thành'
+          ],
+          correct: 1,
+          explanation: 'Chính xác! Bia đá năm 1881 ghi rõ lệnh cấm lính canh cửa ô nhũng nhiễu dân thường — một câu chuyện lịch sử quản trị đô thị cực thú vị mà ít khách du lịch để ý.'
+        }
+      },
+      {
+        id: 2,
+        shortName: 'Đền Bạch Mã',
+        title: 'Chặng 2: Đền Bạch Mã — Phố Hàng Buồm',
+        address: '76 Phố Hàng Buồm, Hoàn Kiếm, Hà Nội',
+        lat: 21.0353,
+        lng: 105.8509,
+        mapsQuery: 'Den+Bach+Ma+76+Hang+Buom+Ha+Noi',
+        free: false,
+        openHours: '8:00 – 17:00 (Nghỉ trưa 11:30 – 13:30)',
+        refPrice: 'Miễn phí vé vào cửa',
+        audioDurationSec: 120,
+        transcriptVi: 'Ngôi đền cổ bậc nhất kinh thành thuộc Thăng Long Tứ Trấn (Trấn Đông), thờ thần Long Đỗ. Truyền thuyết năm 1010 kể rằng khi vua Lý Thái Tổ đắp thành bị sụt lở, thần hóa hiện thành ngựa trắng đi vòng quanh vạch nền đất giúp kinh thành đứng vững.',
+        transcriptEn: 'The Eastern Guardian Temple of ancient Thang Long, Bach Ma honors Deity Long Do. Legend tells that in 1010, a white horse traced stable foundations for King Ly Thai To’s new capital.',
+        localTip: 'Mặc trang phục lịch sự (quần/váy qua gối, áo có tay). Vé vào hoàn toàn miễn phí — từ chối nhẹ nhàng nếu có người bán hương dạo mời giá cao bên ngoài cổng đền.',
+        quiz: {
+          question: 'Khi bước qua tiền tế nhìn lên khung mái gỗ cổ của Đền Bạch Mã, bạn sẽ thấy kết cấu mái độc đáo nào nổi tiếng của kiến trúc Việt xưa?',
+          options: [
+            'A. Mái vòm gạch kiểu thuộc địa Pháp',
+            'B. Kết cấu mái "vỏ cua" (vòm mai cua) nối liền các nếp nhà',
+            'C. Mái lợp ngói xanh lục cung đình',
+            'D. Tháp chuông 3 tầng bằng đá xanh'
+          ],
+          correct: 1,
+          explanation: 'Tuyệt vời! Hệ mái "vỏ cua" uốn cong bằng gỗ chạm khắc tinh xảo là điểm nhấn kiến trúc cực hiếm còn giữ được nguyên bản tại Đền Bạch Mã.'
+        }
+      },
+      {
+        id: 3,
+        shortName: 'Hội quán Phúc Kiến',
+        title: 'Chặng 3: Hội quán Phúc Kiến & Phố Lãn Ông',
+        address: '40 Phố Lãn Ông, Phường Hàng Bồ, Hoàn Kiếm, Hà Nội',
+        lat: 21.0345,
+        lng: 105.8490,
+        mapsQuery: '40+Lan+Ong+Hang+Bo+Hoan+Kiem+Ha+Noi',
+        free: false,
+        openHours: 'Quan sát kiến trúc mặt tiền tự do • Phố thuốc Bắc 8:00 – 20:00',
+        refPrice: 'Miễn phí (Giữ trật tự giờ học sinh)',
+        audioDurationSec: 120,
+        transcriptVi: 'Nằm giữa con phố Lãn Ông thơm nồng mùi thảo mộc thuốc Bắc trăm năm, số 40 Lãn Ông vốn là Hội quán Phúc Kiến xưa của cộng đồng Hoa kiều tại Phố Cổ, ngày nay đồng thời vận hành trong không gian Trường Tiểu học Hồng Hà — một minh chứng sống động về sự chuyển đổi công năng và cộng sinh di sản giữa lòng đô thị Hà Nội.',
+        transcriptEn: 'Nestled on aromatic Lan Ong Traditional Medicine Street, 40 Lan Ong was once the Fujian Assembly Hall of Hanoi’s historical Chinese merchant guild, now coexisting with Hong Ha Primary School—a vivid story of adaptive heritage reuse.',
+        localTip: 'Vì khuôn viên hiện là trường tiểu học đang hoạt động, du khách nên chiêm ngưỡng cổng vòm, mái ngói di sản từ bên ngoài vào giờ học để không ảnh hưởng học sinh, rồi dạo dọc phố Lãn Ông – Hàng Bồ ngắm các tiệm thuốc Bắc gia truyền.',
+        quiz: {
+          question: 'Khi đi dọc phố Lãn Ông quanh khu vực Hội quán Phúc Kiến (40 Lãn Ông), mùi hương đặc trưng nào bao trùm cả con phố nghề lâu đời này?',
+          options: [
+            'A. Mùi sơn mài và gỗ chạm khắc',
+            'B. Mùi thảo mộc, quế, hồi, cam thảo từ các tiệm thuốc Bắc gia truyền',
+            'C. Mùi vải nhuộm chàm và lụa tơ tằm',
+            'D. Mùi rèn sắt và đúc đồng thủ công'
+          ],
+          correct: 1,
+          explanation: 'Chuẩn xác! Phố Lãn Ông là phố thuốc Bắc nổi tiếng nhất Hà Nội, nơi hương thảo dược hòa quyện cùng kiến trúc Hoa – Việt cổ kính của Hội quán Phúc Kiến.'
+        }
+      },
+      {
+        id: 4,
+        shortName: 'Phở & Bún Chả',
+        title: 'Chặng 4: Phở / Bún Chả Gia Truyền Bản Địa',
+        address: '49 Bát Đàn (Phở) / Ngõ 74 Hàng Quạt (Bún chả), Hoàn Kiếm',
+        lat: 21.0336,
+        lng: 105.8465,
+        mapsQuery: 'Pho+Gia+Truyen+49+Bat+Dan+Ha+Noi',
+        free: false,
+        openHours: 'Phở: 6:00 – 10:00 & 18:00 – 20:30 • Bún chả: 10:00 – 14:00',
+        refPrice: '45.000đ – 65.000đ / suất (Minh bạch)',
+        audioDurationSec: 120,
+        transcriptVi: 'Ẩm thực Phố Cổ đề cao sự thanh tao: Phở Bát Đàn trong veo vị xương bò ninh 12 tiếng cùng gừng nướng, thảo quả; còn Bún chả Hàng Quạt nằm sâu trong con ngõ nhỏ tỏa khói thịt nướng than hoa ăn cùng nước mắm đu đủ xanh chua ngọt cân bằng.',
+        transcriptEn: 'Old Quarter cuisine honors balance: crystal-clear beef bone broth at Bat Dan Pho, or smoky charcoal-grilled pork Bun Cha tucked inside Hang Quat alley with sweet-tangy green papaya dipping broth.',
+        localTip: 'Mẹo tránh chặt chém: Luôn xem bảng giá niêm yết (45k–65k là chuẩn Phố Cổ). Tại Phở Bát Đàn hãy xếp hàng, trả tiền và tự bê bát; khi ăn Bún chả nhớ hỏi giá trước nếu gọi thêm nem cua bể lẻ (~15k–20k/chiếc).',
+        quiz: {
+          question: 'Khi ăn bát Phở Bò gia truyền chuẩn vị Hà Nội tại Phố Cổ, loại gia vị nào trên bàn là nét đặc trưng nhất thay cho tương đen ngọt?',
+          options: [
+            'A. Tương đen ngọt và rau giá đỗ',
+            'B. Giấm tỏi ngâm ớt tươi và tương ớt xay thủ công',
+            'C. Sa tế tôm và mắm nêm',
+            'D. Nước mắm me và lạc rang'
+          ],
+          correct: 1,
+          explanation: 'Chính xác! Một thìa giấm tỏi trắng thơm lừng làm bùng lên vị ngọt thanh của nước xương mà không lấn át hương quế, hồi, gừng nướng.'
+        }
+      },
+      {
+        id: 5,
+        shortName: 'Cà Phê & Xưởng Quà',
+        title: 'Chặng 5: Tiệm Cà Phê Di Sản & Xưởng Quà Thủ Công',
+        address: '39 Nguyễn Hữu Huân & 50 Đào Duy Từ, Hoàn Kiếm, Hà Nội',
+        lat: 21.0318,
+        lng: 105.8548,
+        mapsQuery: 'Ca+Phe+Giang+39+Nguyen+Huu+Huan+Ha+Noi',
+        free: false,
+        openHours: '7:00 – 22:00 hàng ngày',
+        refPrice: 'Cà phê Trứng: 35.000đ – 45.000đ / ly',
+        audioDurationSec: 120,
+        transcriptVi: 'Khép lại hành trình tại Cà phê Giảng — nơi cụ Nguyễn Văn Giảng sáng tạo món Cà phê Trứng huyền thoại năm 1946 giữa thời kỳ sữa tươi khan hiếm. Ngay gần đó là không gian xưởng thủ công giấy Dó và gốm mini — nơi bạn quy đổi điểm thưởng URitage™ thành quà lưu niệm đối tác B2B.',
+        transcriptEn: 'Wrap up your route at Giang Cafe—birthplace of Hanoi’s 1946 Egg Coffee—just steps from our B2B craft studio partners where you redeem URitage™ points for authentic handmade souvenirs.',
+        localTip: 'Đi thẳng qua con ngõ nhỏ số 39 Nguyễn Hữu Huân để lên tầng 2 ngồi ghế thấp ngắm phố. Sau khi check-in chặng 5, mở Tab Quà & Ký để nhận Chứng nhận điện tử URitage™ và đổi Voucher đối tác!',
+        quiz: {
+          question: 'Để ly Cà phê Trứng nóng giữ trọn lớp kem béo mịn không bị tanh, người Hà Nội thường thưởng thức bằng cách nào?',
+          options: [
+            'A. Bỏ thật nhiều đá viên ngay lập tức',
+            'B. Đặt tách trong bát nước nóng nhỏ, nếm lớp kem trứng trước rồi khuấy nhẹ cùng cà phê phin bên dưới',
+            'C. Để nguội hoàn toàn sau 30 phút mới uống',
+            'D. Pha loãng với nước lọc'
+          ],
+          correct: 1,
+          explanation: 'Tuyệt vời! Bát nước nóng giữ nhiệt giúp lớp kem lòng đỏ đánh bông luôn mềm mịn và hòa quyện hoàn hảo với cà phê phin đậm đà.'
+        }
+      }
+    ];
+
+    const EXTENDED_TOURS = [
+      {
+        id: 'ext-1',
+        title: 'Tour Ẩm thực Đêm Phố Cổ & Ngõ Nhỏ',
+        duration: 'Nửa ngày',
+        durationLabel: 'Tối 17:30 – 21:30',
+        theme: 'Ẩm thực bản địa',
+        price: '59.000đ',
+        stops: '5 quán gia truyền ẩn trong ngõ',
+        desc: 'Bún chả Hàng Quạt, Bánh cuốn Hàng Bồ, Nộm bò khô, Chè bốn mùa kèm bản đồ giá minh bạch.'
+      },
+      {
+        id: 'ext-2',
+        title: 'Tour Bảo tàng & Kiến trúc Đông Dương',
+        duration: '1 ngày',
+        durationLabel: '1 ngày (6 – 7 tiếng)',
+        theme: 'Nghệ thuật & Bảo tàng',
+        price: '79.000đ',
+        stops: '6 công trình & bảo tàng lõi Hoàn Kiếm – Ba Đình',
+        desc: 'Bảo tàng Lịch sử Quốc gia, Bảo tàng Phụ nữ, Nhà Hát Lớn và tuyến biệt thự Pháp cổ Trần Hưng Đạo.'
+      },
+      {
+        id: 'ext-3',
+        title: 'Tour Cà Phê Tập Thể Cũ & Góc Khuất Hà Nội',
+        duration: 'Nửa ngày',
+        durationLabel: 'Nửa ngày (3 – 4 tiếng)',
+        theme: 'Cà phê & Góc khuất',
+        price: '49.000đ',
+        stops: '4 quán cà phê di sản & khu tập thể xưa',
+        desc: 'Nghe câu chuyện thời bao cấp tại các quán cà phê ẩn trên tầng 2 phố cổ và khu tập thể Nguyễn Công Trứ.'
+      },
+      {
+        id: 'ext-4',
+        title: 'Pass Di Sản & Làng Nghề Toàn Diện',
+        duration: '2N1Đ',
+        durationLabel: '2N1Đ / 3N2Đ',
+        theme: 'Di sản & Phố nghề',
+        price: '129.000đ',
+        stops: '10 chặng Phố Cổ + Làng gốm Bát Tràng + Lụa Vạn Phúc',
+        desc: 'Hành trình trọn vẹn kết nối 36 phố phường với nghệ nhân làng nghề ngoại thành.'
+      }
+    ];
+
+    const MINI_WORKSHOPS = [
+      {
+        id: 'ws-1',
+        title: 'Làm Gốm Bát Tràng Mini (45 phút)',
+        partner: 'Xưởng Gốm Phố Cổ — Hàng Bông',
+        price: '250.000đ / suất',
+        note: 'Mang sản phẩm về ngay • Hướng dẫn song ngữ'
+      },
+      {
+        id: 'ws-2',
+        title: 'In Tranh Đông Hồ trên Giấy Dó (40 phút)',
+        partner: 'Không gian Di sản Giấy Dó — 50 Đào Duy Từ',
+        price: '280.000đ / suất',
+        note: 'Tặng khung lụa nhỏ • Lý tưởng khi trời mưa'
+      },
+      {
+        id: 'ws-3',
+        title: 'Pha Cà Phê Trứng Chuẩn Vị 1946 (30 phút)',
+        partner: 'Tiệm Cà Phê Di Sản — Nguyễn Hữu Huân',
+        price: '320.000đ / suất',
+        note: 'Tự đánh kem trứng cùng nghệ nhân & 2 ly thưởng thức'
+      }
+    ];
+
+    /**
+     * 4 HỒ SƠ SINH VIÊN 18+ URITAGE LOCALS (MINH BẠCH 450K – 550K • CHIA 75% SV / 25% NỀN TẢNG)
+     */
+    const LOCAL_BUDDIES = [
+      {
+        id: 'buddy-1',
+        name: 'Minh Anh',
+        major: 'SV Khoa Lịch sử — ĐH KHXH&NV (ĐHQGHN)',
+        specialty: 'history',
+        specialtyLabel: 'Lịch sử & Kiến trúc',
+        langCodes: ['en', 'vi', 'bilingual'],
+        langLabel: 'Song ngữ Việt – Anh (IELTS 7.5)',
+        rating: '4.9',
+        sessions: 31,
+        price: 490000,
+        duration: '3.5 giờ',
+        initials: 'MA'
+      },
+      {
+        id: 'buddy-2',
+        name: 'Hoàng Nam',
+        major: 'SV Ngôn ngữ Anh — ĐH Hà Nội (HANU)',
+        specialty: 'food',
+        specialtyLabel: 'Ẩm thực đường phố',
+        langCodes: ['en', 'bilingual'],
+        langLabel: 'Tiếng Anh (IELTS 8.0) & Song ngữ',
+        rating: '4.9',
+        sessions: 38,
+        price: 450000,
+        duration: '3 giờ',
+        initials: 'HN'
+      },
+      {
+        id: 'buddy-3',
+        name: 'Thu Hà',
+        major: 'SV Văn hóa học — ĐH Văn hóa Hà Nội',
+        specialty: 'craft',
+        specialtyLabel: 'Nghệ thuật & Thủ công',
+        langCodes: ['vi', 'bilingual'],
+        langLabel: 'Tiếng Việt & Song ngữ Anh – Việt',
+        rating: '5.0',
+        sessions: 24,
+        price: 520000,
+        duration: '3.5 giờ',
+        initials: 'TH'
+      },
+      {
+        id: 'buddy-4',
+        name: 'Đức Huy',
+        major: 'SV Kiến trúc Đô thị — ĐH Kiến trúc Hà Nội',
+        specialty: 'history',
+        specialtyLabel: 'Lịch sử & Kiến trúc',
+        langCodes: ['en', 'vi', 'bilingual'],
+        langLabel: 'Tiếng Anh (IELTS 7.0) & Tiếng Việt',
+        rating: '4.8',
+        sessions: 21,
+        price: 550000,
+        duration: '4 giờ',
+        initials: 'ĐH'
+      }
+    ];
+
+    const BUDDY_ENTRANCE_TEST = [
+      {
+        id: 'q1',
+        category: 'Kiến thức Di sản Phố Cổ',
+        question: 'Địa chỉ 40 Lãn Ông (Phường Hàng Bồ) từng là công trình di sản nào và hiện nay đang gắn liền với không gian nào?',
+        options: [
+          'Hội quán Phúc Kiến — đồng thời vận hành trong không gian Trường Tiểu học Hồng Hà',
+          'Đền thờ tổ nghề đúc đồng — nay là rạp hát cổ',
+          'Cửa ô phía Nam kinh thành — nay là bảo tàng tư nhân'
+        ],
+        correct: 0
+      },
+      {
+        id: 'q2',
+        category: 'Tuân thủ Luật Du lịch 2017',
+        question: 'Khi đồng hành cùng du khách vào Bảo tàng hoặc di tích có quy định riêng về hướng dẫn viên, URitage Local Buddy phải xử lý ra sao?',
+        options: [
+          'Tự đứng thuyết minh thay hướng dẫn viên có thẻ trong phòng trưng bày',
+          'Hỗ trợ mua vé, giao lưu văn hóa bên ngoài và hướng dẫn khách nghe Audio Guide URitage / hướng dẫn viên tại điểm',
+          'Thu thêm tiền thuyết minh riêng trực tiếp bằng tiền mặt'
+        ],
+        correct: 1
+      },
+      {
+        id: 'q3',
+        category: 'Xử lý tình huống Ẩm thực (Tiếng Anh)',
+        question: 'A solo traveler tells you: "I am allergic to peanuts and worried about overcharging at street stalls." What is the best response?',
+        options: [
+          '"Just eat whatever looks good, street food here is always fine."',
+          '"I’ll confirm ingredients in Vietnamese to avoid peanuts and check the posted menu price (45k–65k VND) before we order."',
+          '"Let’s skip street food and go to a mall instead."'
+        ],
+        correct: 1
+      },
+      {
+        id: 'q4',
+        category: 'An toàn & Minh bạch Nền tảng',
+        question: 'Nguyên tắc an toàn bắt buộc của một buổi đồng hành URitage Locals (18+) là gì?',
+        options: [
+          'Chỉ gặp tại không gian công cộng theo khung giờ an toàn, bấm Check-in bắt đầu phiên trên Web App và thanh toán minh bạch qua nền tảng',
+          'Gặp riêng tại phòng khách sạn của du khách lúc đêm muộn',
+          'Tự thỏa thuận hủy đơn trên web để giao dịch riêng không cần bảo trợ'
+        ],
+        correct: 0
+      }
+    ];
+
+    /**
+     * 4 PHẦN QUÀ ĐỐI TÁC B2B (ĐỔI BẰNG ĐIỂM THƯỞNG -> MÃ URT-HN-2026-XXXX)
+     */
+    const REWARDS_CATALOG = [
+      {
+        id: 'rew-eggcoffee',
+        title: 'Voucher Cà Phê Trứng Di Sản (-20%)',
+        partner: 'Cà Phê Giảng (39 Nguyễn Hữu Huân)',
+        points: 100,
+        desc: 'Giảm trực tiếp 20% cho 01 ly Cà phê Trứng nóng/đá chuẩn vị 1946.',
+        mapsQuery: 'Ca+Phe+Giang+39+Nguyen+Huu+Huan+Ha+Noi'
+      },
+      {
+        id: 'rew-postcard',
+        title: 'Bộ Bưu Thiếp Di Sản URitage™',
+        partner: 'Không gian Di sản — 50 Đào Duy Từ',
+        points: 150,
+        desc: 'Bộ 3 bưu thiếp giấy mỹ thuật ký họa Ô Quan Chưởng, Hội quán Phúc Kiến & Tháp Rùa.',
+        mapsQuery: '50+Dao+Duy+Tu+Hoan+Kiem+Ha+Noi'
+      },
+      {
+        id: 'rew-pottery',
+        title: 'Ưu Đãi Trải Nghiệm Gốm Mini (-50K)',
+        partner: 'Xưởng Gốm Phố Cổ — Hàng Bông',
+        points: 200,
+        desc: 'Giảm 50.000đ cho suất trải nghiệm vuốt & vẽ gốm Bát Tràng mini 45 phút.',
+        mapsQuery: 'Hang+Bong+Hoan+Kiem+Ha+Noi'
+      },
+      {
+        id: 'rew-keychain',
+        title: 'Móc Khóa Thủ Công Họa Tiết Ngôi Sao URitage',
+        partner: 'Tiệm Quà Nghệ Sĩ Trẻ — 42 Hàng Bạc',
+        points: 250,
+        desc: 'Móc khóa gốm men xanh rêu – cam đất nung chế tác thủ công độc bản.',
+        mapsQuery: '42+Hang+Bac+Hoan+Kiem+Ha+Noi'
+      }
+    ];
+
+    const EMOTION_TAGS = ['#CổKính', '#ĐậmVị', '#KhôngChặtChém', '#GócKhuấtHay', '#TựTúcCựcĐã'];
+    const EXPLORE_THEMES = ['Tất cả', 'Di sản & Phố nghề', 'Ẩm thực bản địa', 'Nghệ thuật & Bảo tàng', 'Cà phê & Góc khuất'];
+    const EXPLORE_DURATIONS = ['Tất cả', 'Nửa ngày', '1 ngày', '2N1Đ'];
+
+    /**
+     * LỚP ĐIỀU KHIỂN CHÍNH CỦA URITAGE™ PWA
+     */
+    class UritageApp {
+      constructor() {
+        this.STORAGE_KEY = 'uritage_hanoi_pwa_v1';
+        this.activeTab = 'explore';
+        this.selectedStopId = 1;
+        this.localsSubTab = 'find';
+        this.journalSubTab = 'scrapbook';
+        this.exploreFilter = { theme: 'Tất cả', duration: 'Tất cả' };
+        this.buddyFilter = { specialty: 'all', lang: 'all' };
+        this.selectedPaymentPlan = 'solo';
+        this.quickQuizStep = 1;
+        this.audioInterval = null;
+        this.audioPlayingStopId = null;
+        this.audioElapsed = 0;
+        this.pendingAiImage = null;
+        this.isAiLoading = false;
+
+        this.state = this.getDefaultState();
+      }
+
+      getDefaultState() {
+        return {
+          user: {
+            loggedIn: false,
+            name: 'Đăng nhập',
+            email: '',
+            provider: 'guest',
+            avatarText: 'U'
+          },
+          points: 100, // Tặng sẵn 100 điểm trải nghiệm để test đổi quà đối tác ngay
+          tourUnlocked: false,
+          unlockedPlan: 'solo',
+          quickQuizSeen: false,
+          prefs: {
+            duration: 'Nửa ngày',
+            groupSize: 'Đi 1 mình',
+            taste: 'Di sản & Phố nghề',
+            budget: 'Cân bằng (300K – 700K)',
+            origin: 'Hồ Hoàn Kiếm, Hà Nội'
+          },
+          stopsProgress: {},
+          buddyBookings: [],
+          redeemedRewards: [],
+          chatHistory: [
+            {
+              role: 'model',
+              text: 'Chào bạn đến với **URitage AI Concierge**!\n\nMình nắm rõ dữ liệu thực địa 5 chặng Phố Cổ, giá chuẩn Phở/Bún chả không bị chặt chém, góc trú mưa nhiều chuyện hay và đội sinh viên bản địa **URitage Locals (18+)**. Bạn cần hỏi gì hoặc muốn tải ảnh thực đơn/biển hiệu Hà Nội lên để mình dịch không?'
+            }
+          ]
+        };
+      }
+
+      init() {
+        this.loadState();
+        // Gắn Logo SVG chính thức vào Header & Onboarding
+        document.getElementById('headerLogoSlot').innerHTML = createUritageLogoSvg(28, false);
+        document.getElementById('onboardingLogoSlot').innerHTML = createUritageLogoSvg(26, false);
+
+        this.renderAll();
+
+        if (!this.state.quickQuizSeen) {
+          this.openQuickQuiz();
+        }
+      }
+
+      loadState() {
+        try {
+          const raw = localStorage.getItem(this.STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            this.state = { ...this.getDefaultState(), ...parsed };
+            if (!Array.isArray(this.state.chatHistory) || this.state.chatHistory.length === 0) {
+              this.state.chatHistory = this.getDefaultState().chatHistory;
+            }
+          }
+        } catch (err) {
+          this.state = this.getDefaultState();
+        }
+      }
+
+      saveState() {
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
+        } catch (err) {
+          Object.keys(this.state.stopsProgress).forEach(k => {
+            if (this.state.stopsProgress[k]?.photoDataUrl?.length > 120000) {
+              this.state.stopsProgress[k].photoDataUrl = '';
+            }
+          });
+          try {
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
+          } catch (_) {}
+        }
+      }
+
+      /* ==============================================================
+         ĐIỀU HƯỚNG 5 TAB & LIQUID GLASS DOCK DỌC
+      ============================================================== */
+      showTab(tabId) {
+        this.activeTab = tabId;
+        ['explore', 'active', 'ai', 'locals', 'journal'].forEach(t => {
+          const sec = document.getElementById(`tab-${t}`);
+          const nav = document.getElementById(`nav-${t}`);
+          if (sec) sec.classList.toggle('hidden', t !== tabId);
+          if (nav) {
+            nav.className = (t === tabId ? 'liquid-nav-active font-bold' : 'liquid-nav-idle font-semibold') +
+              ' w-[54px] py-2 px-1 rounded-[20px] flex flex-col items-center justify-center gap-0.5 transition-all active:scale-95';
+          }
+        });
+        document.getElementById('mainViewport').scrollTop = 0;
+
+        if (tabId === 'active') this.renderActiveTab();
+        if (tabId === 'ai') this.scrollChatBottom();
+        if (tabId === 'journal') this.renderJournalTab();
+      }
+
+      toggleNavDock() {
+        const wrap = document.getElementById('navItemsWrap');
+        const icon = document.getElementById('navToggleIcon');
+        const viewport = document.getElementById('mainViewport');
+        const collapsed = wrap.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180', collapsed);
+        viewport.classList.toggle('pr-[76px]', !collapsed);
+        viewport.classList.toggle('pr-3.5', collapsed);
+      }
+
+      renderAll() {
+        this.renderHeader();
+        this.renderExploreTab();
+        this.renderActiveTab();
+        this.renderChatMessages();
+        this.renderLocalsTab();
+        this.renderJournalTab();
+      }
+
+      renderHeader() {
+        document.getElementById('headerPoints').textContent = this.state.points;
+        const avatar = document.getElementById('headerAvatar');
+        const nameEl = document.getElementById('headerUserName');
+        avatar.textContent = this.state.user.avatarText;
+        nameEl.textContent = this.state.user.loggedIn ? this.state.user.name.split(' ').slice(-1)[0] : 'Đăng nhập';
+      }
+
+      /* ==============================================================
+         KHẢO SÁT NHANH 10 GIÂY (ZERO-FRICTION 3 BƯỚC, KHÔNG HỎI GIỚI TÍNH)
+      ============================================================== */
+      openQuickQuiz() {
+        this.quickQuizStep = 1;
+        this.renderQuickQuizStep();
+        document.getElementById('quickQuizModal').classList.remove('hidden');
+      }
+
+      skipQuickQuiz() {
+        this.state.quickQuizSeen = true;
+        this.saveState();
+        document.getElementById('quickQuizModal').classList.add('hidden');
+        this.showTab('active');
+        this.showToast('Đã mở thẳng Chặng 1 miễn phí — Ô Quan Chưởng!');
+      }
+
+      renderQuickQuizStep() {
+        const body = document.getElementById('quickQuizBody');
+        const prevBtn = document.getElementById('qqPrevBtn');
+        const nextBtn = document.getElementById('qqNextBtn');
+        const ind = document.getElementById('qqIndicator');
+        const p = this.state.prefs;
+
+        prevBtn.disabled = this.quickQuizStep === 1;
+        ind.textContent = `Bước ${this.quickQuizStep} / 3`;
+        nextBtn.textContent = this.quickQuizStep === 3 ? 'Xem Top 3 Gợi Ý' : 'Tiếp tục';
+
+        if (this.quickQuizStep === 1) {
+          body.innerHTML = `
+            <div class="space-y-3.5">
+              <div>
+                <label class="text-xs font-extrabold text-moss-dark block mb-2">1. Quỹ thời gian bạn có tại Hà Nội?</label>
+                <div class="grid grid-cols-2 gap-2">
+                  ${['Nửa ngày', '1 ngày', '2N1Đ', '3N2Đ'].map(d => `
+                    <button type="button" onclick="app.setPref('duration','${d}')" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition ${p.duration === d ? 'bg-terra text-white border-terra shadow-sm' : 'bg-white border-cream-border text-moss-dark hover:bg-moss-soft'}">
+                      ${d}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-extrabold text-moss-dark block mb-2">Quy mô nhóm đi cùng?</label>
+                <div class="grid grid-cols-2 gap-2">
+                  ${['Đi 1 mình', '2 người', '3–5 người', 'Trên 5 người'].map(g => `
+                    <button type="button" onclick="app.setPref('groupSize','${g}')" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition ${p.groupSize === g ? 'bg-moss text-cream border-moss shadow-sm' : 'bg-white border-cream-border text-moss-dark hover:bg-moss-soft'}">
+                      ${g}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (this.quickQuizStep === 2) {
+          body.innerHTML = `
+            <div class="space-y-3.5">
+              <div>
+                <label class="text-xs font-extrabold text-moss-dark block mb-2">2. Gu khám phá Hà Nội bạn ưu tiên?</label>
+                <div class="grid grid-cols-1 gap-2">
+                  ${[
+                    { v: 'Di sản & Phố nghề', desc: 'Cửa ô, đền cổ, Hội quán Phúc Kiến, chuyện phố nghề xưa' },
+                    { v: 'Ẩm thực bản địa', desc: 'Phở gia truyền, bún chả ngõ nhỏ, giá chuẩn không chặt chém' },
+                    { v: 'Nghệ thuật & Bảo tàng', desc: 'Kiến trúc Đông Dương, bảo tàng, workshop thủ công' },
+                    { v: 'Cà phê & Góc khuất', desc: 'Cà phê Trứng 1946, tập thể cũ, không gian sống chậm' }
+                  ].map(item => `
+                    <button type="button" onclick="app.setPref('taste','${item.v}')" class="p-3 rounded-xl border text-left transition ${p.taste === item.v ? 'bg-terra-soft border-terra ring-1 ring-terra' : 'bg-white border-cream-border hover:bg-moss-soft'}">
+                      <div class="text-xs font-extrabold text-moss-dark">${item.v}</div>
+                      <div class="text-[11px] text-muted mt-0.5">${item.desc}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-extrabold text-moss-dark block mb-1.5">Ngân sách dự kiến cho trải nghiệm?</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${['Tiết kiệm (< 300K)', 'Cân bằng (300K – 700K)', 'Thoải mái (> 700K)'].map(b => `
+                    <button type="button" onclick="app.setPref('budget','${b}')" class="py-2 px-1.5 rounded-xl text-[10px] font-bold border transition ${p.budget === b ? 'bg-moss text-cream border-moss' : 'bg-white border-cream-border text-moss-dark'}">
+                      ${b}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div class="space-y-3">
+              <label class="text-xs font-extrabold text-moss-dark block">3. Vị trí khách sạn / Điểm xuất phát của bạn</label>
+              <div class="flex flex-wrap gap-1.5">
+                ${['Hồ Hoàn Kiếm, Hà Nội', 'Phố Lãn Ông, Hoàn Kiếm', 'Quận Ba Đình, Hà Nội', 'Quận Tây Hồ, Hà Nội'].map(loc => `
+                  <button type="button" onclick="app.setPref('origin','${loc}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${p.origin === loc ? 'bg-terra text-white border-terra' : 'bg-white border-cream-border text-moss'}">
+                    ${loc.split(',')[0]}
+                  </button>
+                `).join('')}
+              </div>
+              <input
+                type="text"
+                id="qqOriginInput"
+                value="${this.escapeHtml(p.origin)}"
+                oninput="app.updateOriginInput(this.value)"
+                placeholder="Nhập tên khách sạn hoặc địa chỉ xuất phát..."
+                class="w-full text-xs px-3 py-2.5 rounded-xl border border-cream-border bg-white text-moss-dark focus:border-terra outline-none"
+              />
+              <div class="w-full h-36 rounded-xl overflow-hidden border border-cream-border bg-white">
+                <iframe
+                  id="qqMapIframe"
+                  width="100%"
+                  height="100%"
+                  style="border:0;"
+                  loading="lazy"
+                  src="https://maps.google.com/maps?q=${encodeURIComponent(p.origin)}&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      setPref(key, val) {
+        this.state.prefs[key] = val;
+        this.renderQuickQuizStep();
+      }
+
+      updateOriginInput(val) {
+        this.state.prefs.origin = val || 'Hồ Hoàn Kiếm, Hà Nội';
+        const iframe = document.getElementById('qqMapIframe');
+        if (iframe) {
+          iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(this.state.prefs.origin)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+        }
+      }
+
+      prevQuickQuiz() {
+        if (this.quickQuizStep > 1) {
+          this.quickQuizStep--;
+          this.renderQuickQuizStep();
+        }
+      }
+
+      nextQuickQuiz() {
+        if (this.quickQuizStep < 3) {
+          this.quickQuizStep++;
+          this.renderQuickQuizStep();
+        } else {
+          this.state.quickQuizSeen = true;
+          this.saveState();
+          document.getElementById('quickQuizModal').classList.add('hidden');
+          this.renderExploreTab();
+          this.renderActiveTab();
+          this.showToast('✨ Đã phân tích & chọn ra Top 3 tuyến phù hợp nhất!');
+        }
+      }
+
+      /* ==============================================================
+         TAB 1: KHÁM PHÁ (TOP 3 GỢI Ý + BỘ LỌC + MVP + WORKSHOPS)
+      ============================================================== */
+      setExploreFilter(type, value) {
+        this.exploreFilter[type] = value;
+        this.renderExploreTab();
+      }
+
+      computeTop3Recommendations() {
+        const p = this.state.prefs;
+        const candidates = [
+          {
+            title: 'Dấu ấn Phố Nghề & Vị Xưa (MVP 5 chặng)',
+            theme: 'Di sản & Phố nghề',
+            duration: 'Nửa ngày',
+            action: "app.showTab('active')",
+            score: 88
+          },
+          ...EXTENDED_TOURS.map(t => ({
+            title: t.title,
+            theme: t.theme,
+            duration: t.duration,
+            action: `app.previewExtendedTour('${this.escapeHtml(t.title)}')`,
+            score: 76
+          }))
+        ];
+
+        candidates.forEach(c => {
+          if (c.theme === p.taste) c.score += 11;
+          if (c.duration === p.duration || (p.duration === '3N2Đ' && c.duration === '2N1Đ')) c.score += 7;
+          c.score = Math.min(99, c.score);
+        });
+
+        return candidates.sort((a, b) => b.score - a.score).slice(0, 3);
+      }
+
+      renderExploreTab() {
+        const p = this.state.prefs;
+        document.getElementById('recPrefSummary').textContent =
+          `Từ ${p.origin.split(',')[0]} • ${p.duration} • ${p.groupSize} • Gu: ${p.taste}`;
+
+        // Render Top 3 gợi ý cá nhân hóa
+        const top3 = this.computeTop3Recommendations();
+        document.getElementById('top3Recommendations').innerHTML = top3.map((item, idx) => `
+          <button onclick="${item.action}" class="w-full bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left transition">
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold text-[#F59E6C] mr-1">#${idx + 1}</span>
+              <span class="text-xs font-bold text-white truncate">${item.title}</span>
+            </div>
+            <span class="text-[10px] font-extrabold bg-terra text-white px-2 py-0.5 rounded-md shrink-0">${item.score}% khớp</span>
+          </button>
+        `).join('');
+
+        // Render Bộ lọc chủ đề & thời lượng
+        document.getElementById('exploreThemePills').innerHTML = EXPLORE_THEMES.map(th => {
+          const active = this.exploreFilter.theme === th;
+          return `
+            <button onclick="app.setExploreFilter('theme', '${th}')" class="px-2.5 py-1 rounded-xl text-[11px] shrink-0 transition ${active ? 'font-extrabold bg-moss text-cream shadow-sm' : 'font-semibold bg-moss-soft text-moss hover:bg-moss/15'}">
+              ${th}
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('exploreDurationPills').innerHTML = EXPLORE_DURATIONS.map(du => {
+          const active = this.exploreFilter.duration === du;
+          return `
+            <button onclick="app.setExploreFilter('duration', '${du}')" class="px-2.5 py-1 rounded-xl text-[11px] shrink-0 transition ${active ? 'font-extrabold bg-terra text-white shadow-sm' : 'font-semibold bg-cream border border-cream-border text-moss-dark hover:bg-terra-soft'}">
+              ${du}
+            </button>
+          `;
+        }).join('');
+
+        // Lọc danh sách tuyến mở rộng
+        const filtered = EXTENDED_TOURS.filter(t => {
+          const okTheme = this.exploreFilter.theme === 'Tất cả' || t.theme === this.exploreFilter.theme;
+          const okDur = this.exploreFilter.duration === 'Tất cả' || t.duration === this.exploreFilter.duration;
+          return okTheme && okDur;
+        });
+
+        document.getElementById('filteredToursCount').textContent = `${filtered.length} tuyến`;
+        const extWrap = document.getElementById('extendedToursList');
+        if (!filtered.length) {
+          extWrap.innerHTML = `<div class="bg-white border border-cream-border rounded-2xl p-4 text-center text-xs text-muted">Không có tuyến mở rộng khớp bộ lọc. Bạn hãy trải nghiệm ngay Tuyến MVP 5 chặng phía trên nhé!</div>`;
+        } else {
+          extWrap.innerHTML = filtered.map(t => `
+            <div class="bg-white rounded-2xl border border-cream-border p-3.5 shadow-sm space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-bold bg-moss-soft text-moss px-2 py-0.5 rounded-md">${t.durationLabel}</span>
+                    <span class="text-[10px] font-semibold text-muted">${t.theme}</span>
+                  </div>
+                  <h4 class="font-extrabold text-xs text-moss-dark mt-1">${t.title}</h4>
+                </div>
+                <span class="text-xs font-extrabold text-terra shrink-0">${t.price}</span>
+              </div>
+              <p class="text-[11px] text-muted leading-relaxed">${t.desc}</p>
+              <div class="flex items-center justify-between pt-1.5 border-t border-cream-border">
+                <span class="text-[10px] font-semibold text-muted">📍 ${t.stops}</span>
+                <button onclick="app.previewExtendedTour('${this.escapeHtml(t.title)}')" class="text-[11px] font-extrabold text-terra hover:underline">
+                  Chi tiết →
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Render Mini-Workshops
+        document.getElementById('workshopsList').innerHTML = MINI_WORKSHOPS.map(w => `
+          <div class="bg-white rounded-2xl border border-cream-border p-3.5 shadow-sm flex items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <h4 class="font-extrabold text-xs text-moss-dark leading-snug">${w.title}</h4>
+              <p class="text-[11px] text-muted truncate">${w.partner}</p>
+              <span class="inline-block text-[10px] font-semibold text-moss bg-moss-soft px-2 py-0.5 rounded-md">${w.note}</span>
+            </div>
+            <div class="text-right shrink-0 space-y-1.5">
+              <div class="text-xs font-extrabold text-terra">${w.price}</div>
+              <button onclick="app.openWorkshopBooking('${w.id}')" class="bg-moss hover:bg-terra text-white text-[10px] font-extrabold px-3 py-1.5 rounded-xl transition">
+                Đặt suất
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      previewExtendedTour(title) {
+        this.showGenericModal(`
+          <span class="inline-block text-[10px] font-extrabold bg-moss-soft text-moss px-2.5 py-0.5 rounded-full">Lộ trình mở rộng URitage™</span>
+          <h3 class="font-extrabold text-sm text-moss-dark">${title}</h3>
+          <p class="text-xs text-muted leading-relaxed">Tuyến mở rộng đang được khảo sát thực địa cho giai đoạn Quý 2. Bạn có thể trải nghiệm ngay trọn vẹn 5 chặng thực tế của tuyến MVP <strong>"Dấu ấn Phố Nghề & Vị Xưa Hà Nội"</strong> ngay lúc này!</p>
+          <button onclick="app.closeModal('genericModal'); app.showTab('active');" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-2.5 rounded-xl">Mở Tuyến MVP 5 Chặng</button>
+          <button onclick="app.closeModal('genericModal')" class="w-full text-xs font-bold text-muted py-1">Đóng</button>
+        `);
+      }
+
+      openWorkshopBooking(wsId) {
+        const ws = MINI_WORKSHOPS.find(w => w.id === wsId);
+        if (!ws) return;
+        this.showGenericModal(`
+          <span class="inline-block text-[10px] font-extrabold bg-terra-soft text-terra px-2.5 py-0.5 rounded-full">Mini-Workshop Đối Tác B2B</span>
+          <h3 class="font-extrabold text-sm text-moss-dark">${ws.title}</h3>
+          <p class="text-xs text-muted">${ws.partner} • <strong class="text-terra">${ws.price}</strong></p>
+          <div class="bg-cream border border-cream-border rounded-xl p-2.5 text-[11px] text-moss-dark text-left">
+            • Giữ chỗ qua URitage™ nhận thêm +20 điểm thưởng đổi quà.<br/>
+            • Thanh toán trực tiếp minh bạch, không phụ phí ẩn.
+          </div>
+          <button onclick="app.confirmWorkshop('${this.escapeHtml(ws.title)}')" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-2.5 rounded-xl shadow">Xác nhận giữ chỗ (Demo)</button>
+          <button onclick="app.closeModal('genericModal')" class="w-full text-xs font-bold text-muted py-1">Hủy</button>
+        `);
+      }
+
+      confirmWorkshop(title) {
+        this.closeModal('genericModal');
+        this.state.points += 20;
+        this.saveState();
+        this.renderHeader();
+        this.renderJournalTab();
+        this.showToast(`🎨 Đã giữ chỗ "${title}" (+20 điểm thưởng)!`);
+      }
+
+      /* ==============================================================
+         TAB 2: HÀNH TRÌNH (5 CHẶNG THỰC TẾ + GOOGLE MAPS ĐỘNG + FREEMIUM)
+      ============================================================== */
+      renderActiveTab() {
+        document.getElementById('originDisplayText').textContent = `Xuất phát: ${this.state.prefs.origin}`;
+        const badge = document.getElementById('freemiumStatusBadge');
+        if (this.state.tourUnlocked) {
+          badge.textContent = this.state.unlockedPlan === 'b2b' ? '✓ Mở qua B2B Hotel' : '✓ Đã mở khóa Pro';
+          badge.className = 'text-[10px] font-extrabold bg-moss text-cream px-2.5 py-1 rounded-xl shrink-0';
+        } else {
+          badge.textContent = 'Chặng 1 Free';
+          badge.className = 'text-[10px] font-extrabold bg-terra-soft text-terra border border-terra/25 px-2.5 py-1 rounded-xl shrink-0';
+        }
+
+        const completedCount = MVP_STOPS.filter(s => this.state.stopsProgress[s.id]?.checkedIn).length;
+        document.getElementById('tourProgressLabel').textContent = `${completedCount}/5 Chặng`;
+        document.getElementById('tourProgressBar').style.width = `${(completedCount / 5) * 100}%`;
+
+        // Cập nhật bản đồ Google Maps động
+        const currentStop = MVP_STOPS.find(s => s.id === this.selectedStopId) || MVP_STOPS[0];
+        document.getElementById('activeMapStopTitle').textContent = `Chặng ${currentStop.id} — ${currentStop.shortName}`;
+        const mapIframe = document.getElementById('activeStopMapIframe');
+        if (mapIframe.getAttribute('data-stop-id') !== String(currentStop.id)) {
+          mapIframe.src = `https://maps.google.com/maps?q=${currentStop.mapsQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+          mapIframe.setAttribute('data-stop-id', String(currentStop.id));
+        }
+
+        // Thanh chọn 5 chặng
+        document.getElementById('stopSelectorPills').innerHTML = MVP_STOPS.map(s => {
+          const prog = this.state.stopsProgress[s.id] || {};
+          const unlocked = s.free || this.state.tourUnlocked;
+          const isSelected = s.id === this.selectedStopId;
+          let cls = 'bg-white border-cream-border text-moss-dark';
+          if (isSelected) cls = 'bg-terra border-terra text-white shadow-sm';
+          else if (prog.checkedIn) cls = 'bg-moss-soft border-moss/40 text-moss';
+
+          return `
+            <button onclick="app.selectStop(${s.id})" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold shrink-0 flex items-center gap-1 transition ${cls}">
+              <span>${prog.checkedIn ? '✓' : (unlocked ? s.id : '🔒')}</span>
+              <span>${s.shortName}</span>
+            </button>
+          `;
+        }).join('');
+
+        this.renderStopDetail(currentStop);
+      }
+
+      selectStop(stopId) {
+        const stop = MVP_STOPS.find(s => s.id === stopId);
+        if (!stop) return;
+        this.stopAudio();
+        this.selectedStopId = stopId;
+        this.renderActiveTab();
+
+        if (!stop.free && !this.state.tourUnlocked) {
+          this.openPaymentModal('solo');
+        }
+      }
+
+      renderStopDetail(stop) {
+        const container = document.getElementById('activeStopDetailCard');
+        const unlocked = stop.free || this.state.tourUnlocked;
+        const prog = this.state.stopsProgress[stop.id] || {
+          quizDone: false,
+          selectedOption: null,
+          checkedIn: false,
+          rating: 5,
+          tags: ['#CổKính'],
+          note: '',
+          photoDataUrl: '',
+          reported: false
+        };
+
+        if (!unlocked) {
+          container.innerHTML = `
+            <div class="bg-white border-2 border-dashed border-terra/45 rounded-2xl p-5 text-center space-y-3 shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-terra-soft text-terra flex items-center justify-center mx-auto text-xl">🔒</div>
+              <h3 class="font-extrabold text-sm text-moss-dark">${stop.title}</h3>
+              <p class="text-xs text-muted leading-relaxed">
+                Chặng 2 – 5 thuộc gói mở khóa linh hoạt: <strong>59.000đ</strong> (vé lẻ), <strong>giảm 30% nhóm 3 người</strong> hoặc <strong>Miễn phí qua mã QR Khách sạn đối tác B2B</strong>.
+              </p>
+              <button onclick="app.openPaymentModal('solo')" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-3 rounded-xl shadow transition">
+                Mở khóa toàn bộ 5 chặng ngay
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const isPlaying = this.audioPlayingStopId === stop.id;
+        const audioPct = isPlaying ? Math.min(100, (this.audioElapsed / stop.audioDurationSec) * 100) : 0;
+        const elapsedFmt = isPlaying ? this.formatSeconds(this.audioElapsed) : '0:00';
+
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-cream-border p-4 space-y-3 shadow-sm">
+            <div>
+              <h3 class="font-extrabold text-[15px] text-moss-dark leading-snug">${stop.title}</h3>
+              <p class="text-[11px] text-muted mt-0.5">📍 ${stop.address}</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="bg-cream border border-cream-border rounded-xl p-2">
+                <div class="text-[10px] text-muted font-semibold">Giờ mở cửa</div>
+                <div class="font-bold text-moss-dark mt-0.5">${stop.openHours}</div>
+              </div>
+              <div class="bg-terra-soft border border-terra/20 rounded-xl p-2">
+                <div class="text-[10px] text-muted font-semibold">Giá minh bạch</div>
+                <div class="font-bold text-terra mt-0.5">${stop.refPrice}</div>
+              </div>
+            </div>
+
+            <!-- Trình phát Audio thuyết minh 2 phút (nền xanh rêu đậm) -->
+            <div class="bg-moss text-cream rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold flex items-center gap-1.5 text-white">
+                  <span class="w-2 h-2 rounded-full ${isPlaying ? 'bg-terra animate-ping' : 'bg-cream/50'}"></span>
+                  Audio Kể Chuyện (2 phút)
+                </span>
+                <span id="audioTimerLabel" class="text-[11px] font-bold text-[#F59E6C]">${elapsedFmt} / 2:00</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button onclick="app.toggleStopAudio(${stop.id})" class="w-9 h-9 rounded-full bg-terra hover:bg-terra-hover text-white flex items-center justify-center shrink-0 shadow transition">
+                  ${isPlaying
+                    ? '<svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 5h3v10H6V5zm5 0h3v10h-3V5z" clip-rule="evenodd"/></svg>'
+                    : '<svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 20 20"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z"/></svg>'
+                  }
+                </button>
+                <div class="flex-1 h-2 bg-white/20 rounded-full overflow-hidden">
+                  <div id="audioProgressFill" class="h-full bg-terra transition-all duration-300" style="width: ${audioPct}%"></div>
+                </div>
+              </div>
+
+              <details class="pt-1">
+                <summary class="text-[11px] font-bold text-[#F59E6C] cursor-pointer hover:text-white">
+                  Đọc lời thoại song ngữ Việt – Anh
+                </summary>
+                <div class="mt-2 bg-moss-dark/65 rounded-xl p-2.5 space-y-2 text-[11px] leading-relaxed text-cream">
+                  <p><strong class="text-[#F59E6C]">[VI]</strong> ${stop.transcriptVi}</p>
+                  <p class="border-t border-white/15 pt-1.5 text-cream/80 italic"><strong class="text-white not-italic">[EN]</strong> ${stop.transcriptEn}</p>
+                </div>
+              </details>
+            </div>
+
+            <!-- Câu chuyện lịch sử truyền miệng & Mẹo tránh chặt chém -->
+            <div class="bg-terra-soft border border-terra/25 rounded-xl p-3 space-y-1">
+              <div class="text-xs font-extrabold text-terra">🛡️ Mẹo bản địa & Tránh chặt chém</div>
+              <p class="text-[11px] text-moss-dark leading-relaxed">${stop.localTip}</p>
+            </div>
+
+            <!-- Nút cộng đồng Báo cập nhật điểm đến (+10 điểm) -->
+            <div class="flex items-center justify-between bg-moss-soft border border-moss/20 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-moss-dark font-medium">Điểm đến đổi giờ hay đổi giá?</span>
+              <button onclick="app.openReportUpdateModal(${stop.id})" class="text-[11px] font-extrabold text-terra hover:underline">
+                ${prog.reported ? '✓ Đã báo (+10đ)' : 'Báo cập nhật điểm đến (+10đ)'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Nhiệm vụ Giải đố quan sát thực địa (+50 điểm) -->
+          <div class="bg-white rounded-2xl border border-cream-border p-4 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-xs text-moss-dark">🔍 Giải đố quan sát thực địa</h4>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${prog.quizDone ? 'bg-moss text-cream' : 'bg-terra-soft text-terra'}">
+                ${prog.quizDone ? 'Đã hoàn thành' : '+50 điểm'}
+              </span>
+            </div>
+            <p class="text-xs font-bold text-moss-dark leading-snug">${stop.quiz.question}</p>
+            <div class="space-y-1.5">
+              ${stop.quiz.options.map((opt, idx) => {
+                let optCls = 'bg-white border-cream-border text-moss-dark hover:bg-cream';
+                if (prog.quizDone) {
+                  if (idx === stop.quiz.correct) optCls = 'bg-moss-soft border-moss text-moss-dark font-bold';
+                  else if (prog.selectedOption === idx) optCls = 'bg-terra-soft border-terra text-terra';
+                }
+                return `
+                  <button onclick="app.answerStopQuiz(${stop.id}, ${idx})" ${prog.quizDone ? 'disabled' : ''} class="w-full text-left text-xs p-2.5 rounded-xl border transition ${optCls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${prog.quizDone ? `
+              <div class="bg-cream border border-cream-border rounded-xl p-2.5 text-[11px] text-moss-dark leading-relaxed">
+                💡 ${stop.quiz.explanation}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Check-in & Lưu Nhật Ký (+30 điểm) -->
+          <div class="bg-white rounded-2xl border border-cream-border p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-xs text-moss-dark">📸 Check-in & Cảm nhận nhanh</h4>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${prog.checkedIn ? 'bg-moss text-cream' : 'bg-terra-soft text-terra'}">
+                ${prog.checkedIn ? '✓ Đã lưu Nhật ký' : '+30 điểm'}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold text-muted mr-1">Chấm sao:</span>
+              ${[1, 2, 3, 4, 5].map(star => `
+                <button type="button" onclick="app.setStopDraftRating(${stop.id}, ${star})" class="text-lg leading-none transition hover:scale-110 ${star <= (prog.rating || 5) ? 'text-terra' : 'text-cream-border'}">★</button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${EMOTION_TAGS.map(tag => {
+                const active = (prog.tags || []).includes(tag);
+                return `
+                  <button type="button" onclick="app.toggleStopTag(${stop.id}, '${tag}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${active ? 'bg-moss text-cream border-moss' : 'bg-cream text-moss border-cream-border'}">
+                    ${tag}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label class="flex-1 cursor-pointer bg-cream hover:bg-terra-soft border border-dashed border-moss/35 rounded-xl px-3 py-2 text-center text-[11px] font-bold text-moss-dark transition">
+                <input type="file" accept="image/*" class="hidden" onchange="app.handleCheckinPhoto(${stop.id}, event)" />
+                ${prog.photoDataUrl ? '✓ Đã gắn ảnh từ máy (Đổi)' : '📷 Tải ảnh check-in từ máy'}
+              </label>
+              <button type="button" onclick="app.useSampleCheckinArt(${stop.id})" class="px-2.5 py-2 rounded-xl bg-moss-soft hover:bg-moss/20 text-[11px] font-bold text-moss shrink-0">
+                Ảnh ký họa
+              </button>
+            </div>
+            ${prog.photoDataUrl ? `<img src="${prog.photoDataUrl}" alt="Check-in" class="w-full h-32 object-cover rounded-xl border border-cream-border" />` : ''}
+
+            <textarea
+              id="stopCheckinNote"
+              rows="2"
+              placeholder="Ghi lại 1 dòng cảm nhận để in lên bưu thiếp URitage™..."
+              class="w-full text-xs p-2.5 rounded-xl border border-cream-border bg-cream/40 focus:border-terra outline-none text-moss-dark"
+            >${this.escapeHtml(prog.note || '')}</textarea>
+
+            <button onclick="app.submitStopCheckin(${stop.id})" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-2.5 rounded-xl shadow transition">
+              ${prog.checkedIn ? 'Cập nhật Bưu thiếp Nhật ký' : 'Hoàn thành Check-in (+30 điểm)'}
+            </button>
+          </div>
+        `;
+      }
+
+      toggleStopAudio(stopId) {
+        if (this.audioPlayingStopId === stopId) {
+          this.stopAudio();
+          this.renderActiveTab();
+          return;
+        }
+        this.stopAudio();
+        const stop = MVP_STOPS.find(s => s.id === stopId);
+        if (!stop) return;
+
+        this.audioPlayingStopId = stopId;
+        this.audioElapsed = 0;
+        this.renderActiveTab();
+
+        this.audioInterval = setInterval(() => {
+          this.audioElapsed += 1;
+          const pct = Math.min(100, (this.audioElapsed / stop.audioDurationSec) * 100);
+          const fill = document.getElementById('audioProgressFill');
+          const lbl = document.getElementById('audioTimerLabel');
+          if (fill) fill.style.width = `${pct}%`;
+          if (lbl) lbl.textContent = `${this.formatSeconds(this.audioElapsed)} / 2:00`;
+
+          if (this.audioElapsed >= stop.audioDurationSec) {
+            this.stopAudio();
+            this.renderActiveTab();
+            this.showToast('🎧 Đã nghe trọn vẹn Audio thuyết minh chặng này!');
+          }
+        }, 1000);
+      }
+
+      stopAudio() {
+        if (this.audioInterval) {
+          clearInterval(this.audioInterval);
+          this.audioInterval = null;
+        }
+        this.audioPlayingStopId = null;
+        this.audioElapsed = 0;
+      }
+
+      formatSeconds(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      ensureStopProgress(stopId) {
+        if (!this.state.stopsProgress[stopId]) {
+          this.state.stopsProgress[stopId] = {
+            quizDone: false,
+            selectedOption: null,
+            checkedIn: false,
+            rating: 5,
+            tags: ['#CổKính'],
+            note: '',
+            photoDataUrl: '',
+            reported: false
+          };
+        }
+        return this.state.stopsProgress[stopId];
+      }
+
+      answerStopQuiz(stopId, optIdx) {
+        const stop = MVP_STOPS.find(s => s.id === stopId);
+        const prog = this.ensureStopProgress(stopId);
+        if (prog.quizDone) return;
+
+        prog.quizDone = true;
+        prog.selectedOption = optIdx;
+        if (optIdx === stop.quiz.correct) {
+          this.state.points += 50;
+          this.showToast('🎉 Chính xác! Bạn nhận được +50 điểm thưởng URitage™');
+        } else {
+          this.showToast('Chưa đúng rồi! Xem lời giải thích thú vị bên dưới nhé.');
+        }
+
+        this.saveState();
+        this.renderHeader();
+        this.renderActiveTab();
+        this.renderJournalTab();
+      }
+
+      setStopDraftRating(stopId, star) {
+        const prog = this.ensureStopProgress(stopId);
+        const noteEl = document.getElementById('stopCheckinNote');
+        if (noteEl) prog.note = noteEl.value;
+        prog.rating = star;
+        this.renderActiveTab();
+      }
+
+      toggleStopTag(stopId, tag) {
+        const prog = this.ensureStopProgress(stopId);
+        const noteEl = document.getElementById('stopCheckinNote');
+        if (noteEl) prog.note = noteEl.value;
+        prog.tags = prog.tags.includes(tag) ? prog.tags.filter(t => t !== tag) : [...prog.tags, tag];
+        this.renderActiveTab();
+      }
+
+      handleCheckinPhoto(stopId, event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const prog = this.ensureStopProgress(stopId);
+          const noteEl = document.getElementById('stopCheckinNote');
+          if (noteEl) prog.note = noteEl.value;
+          prog.photoDataUrl = e.target.result;
+          this.renderActiveTab();
+          this.showToast('📷 Đã gắn ảnh check-in vào chặng!');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      useSampleCheckinArt(stopId) {
+        const prog = this.ensureStopProgress(stopId);
+        prog.photoDataUrl = '';
+        this.renderActiveTab();
+        this.showToast('🎨 Đã chọn ảnh ký họa di sản URitage™ cho Bưu thiếp.');
+      }
+
+      submitStopCheckin(stopId) {
+        const prog = this.ensureStopProgress(stopId);
+        const noteEl = document.getElementById('stopCheckinNote');
+        if (noteEl) prog.note = noteEl.value.trim();
+
+        if (!prog.checkedIn) {
+          prog.checkedIn = true;
+          this.state.points += 30;
+          this.showToast('📸 Đã Check-in & tạo Bưu thiếp Nhật ký! +30 điểm');
+        } else {
+          this.showToast('✓ Đã cập nhật Bưu thiếp Nhật ký.');
+        }
+
+        this.saveState();
+        this.renderHeader();
+        this.renderActiveTab();
+        this.renderJournalTab();
+      }
+
+      openReportUpdateModal(stopId) {
+        const stop = MVP_STOPS.find(s => s.id === stopId);
+        const prog = this.ensureStopProgress(stopId);
+        this.showGenericModal(`
+          <h3 class="font-extrabold text-sm text-moss-dark">Báo cập nhật điểm đến</h3>
+          <p class="text-[11px] text-muted">${stop.shortName} • Cộng đồng URitage™ cùng giữ dữ liệu chuẩn (+10 điểm)</p>
+          <div class="space-y-1.5 text-left">
+            ${['Quán / Di tích tạm đóng cửa', 'Giá món ăn / vé có thay đổi', 'Thay đổi giờ mở cửa', 'Khu vực đang thi công / đông đột biến'].map(reason => `
+              <button onclick="app.submitStopReport(${stopId}, '${reason}')" class="w-full text-left text-xs font-semibold p-2.5 rounded-xl border border-cream-border hover:bg-terra-soft hover:border-terra text-moss-dark transition">
+                • ${reason}
+              </button>
+            `).join('')}
+          </div>
+          ${prog.reported ? '<p class="text-[10px] text-moss font-bold">Bạn đã nhận +10đ cho chặng này.</p>' : ''}
+          <button onclick="app.closeModal('genericModal')" class="w-full text-xs font-bold text-muted py-1">Đóng</button>
+        `);
+      }
+
+      submitStopReport(stopId, reason) {
+        const prog = this.ensureStopProgress(stopId);
+        if (!prog.reported) {
+          prog.reported = true;
+          this.state.points += 10;
+          this.showToast(`🛠️ Cảm ơn báo cáo "${reason}"! +10 điểm thưởng`);
+        } else {
+          this.showToast(`🛠️ Đã ghi nhận bổ sung: "${reason}".`);
+        }
+        this.closeModal('genericModal');
+        this.saveState();
+        this.renderHeader();
+        this.renderActiveTab();
+        this.renderJournalTab();
+      }
+
+      openDirectionsToSelectedStop() {
+        const stop = MVP_STOPS.find(s => s.id === this.selectedStopId) || MVP_STOPS[0];
+        const origin = encodeURIComponent(this.state.prefs.origin || 'Hoan Kiem, Hanoi');
+        window.open(`https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${stop.lat},${stop.lng}&travelmode=walking`, '_blank');
+      }
+
+      openFullRouteMaps() {
+        const origin = encodeURIComponent(this.state.prefs.origin || 'Hoan Kiem, Hanoi');
+        const dest = encodeURIComponent(MVP_STOPS[4].address);
+        const waypoints = MVP_STOPS.slice(0, 4).map(s => encodeURIComponent(s.address)).join('|');
+        window.open(`https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&waypoints=${waypoints}&travelmode=walking`, '_blank');
+      }
+
+      /* ==============================================================
+         MỞ KHÓA FREEMIUM (59K / NHÓM 3 -30% / B2B HOTEL QR FREE)
+      ============================================================== */
+      openPaymentModal(defaultPlan = 'solo') {
+        this.selectPaymentPlan(defaultPlan);
+        document.getElementById('paymentModal').classList.remove('hidden');
+      }
+
+      selectPaymentPlan(plan) {
+        this.selectedPaymentPlan = plan;
+        const mapBtns = {
+          solo: document.getElementById('pkgSoloBtn'),
+          group: document.getElementById('pkgGroupBtn'),
+          b2b: document.getElementById('pkgB2bBtn')
+        };
+
+        Object.entries(mapBtns).forEach(([k, btn]) => {
+          btn.className = k === plan
+            ? 'p-2 rounded-2xl border-2 border-terra bg-terra-soft transition text-left'
+            : 'p-2 rounded-2xl border border-cream-border bg-cream/50 transition text-left';
+        });
+
+        const qrBox = document.getElementById('vietQrBox');
+        const b2bBox = document.getElementById('b2bHotelBox');
+        const note = document.getElementById('vietQrTransferNote');
+        const btn = document.getElementById('paymentConfirmBtn');
+
+        if (plan === 'b2b') {
+          qrBox.classList.add('hidden');
+          b2bBox.classList.remove('hidden');
+          btn.textContent = '✓ Áp dụng mã B2B Khách sạn (Miễn phí)';
+        } else {
+          qrBox.classList.remove('hidden');
+          b2bBox.classList.add('hidden');
+          note.innerHTML = plan === 'solo'
+            ? 'VietQR • CK: <span class="text-terra">URT59K-SOLO</span>'
+            : 'VietQR • CK: <span class="text-terra">URT123K-NHOM3</span>';
+          btn.textContent = '✓ Xác nhận đã chuyển khoản (Demo)';
+        }
+      }
+
+      confirmTourPayment() {
+        if (this.selectedPaymentPlan === 'b2b') {
+          const code = (document.getElementById('b2bCodeInput')?.value || '').trim().toUpperCase();
+          if (!code) {
+            this.showToast('Vui lòng nhập mã QR đối tác khách sạn (VD: URT-HOTEL-FREE).');
+            return;
+          }
+        }
+        this.state.tourUnlocked = true;
+        this.state.unlockedPlan = this.selectedPaymentPlan;
+        this.saveState();
+        this.closeModal('paymentModal');
+        this.renderActiveTab();
+        this.showToast(
+          this.selectedPaymentPlan === 'b2b'
+            ? '🏨 Đã mở khóa miễn phí trọn bộ 5 chặng nhờ đối tác B2B Hotel!'
+            : '🎉 Mở khóa thành công trọn bộ 5 chặng MVP URitage™!'
+        );
+      }
+
+      /* ==============================================================
+         TAB 3: URITAGE AI CONCIERGE (GEMINI API THẬT + VISION)
+      ============================================================== */
+      renderChatMessages() {
+        const wrap = document.getElementById('aiChatMessages');
+        wrap.innerHTML = this.state.chatHistory.map(msg => {
+          const isUser = msg.role === 'user';
+          return `
+            <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+              <div class="${isUser
+                ? 'bg-terra text-white rounded-2xl rounded-tr-sm'
+                : 'bg-cream text-moss-dark border border-cream-border rounded-2xl rounded-tl-sm ai-markdown'} px-3 py-2.5 text-xs leading-relaxed max-w-[88%] shadow-sm">
+                ${msg.imagePreview ? `<img src="${msg.imagePreview}" alt="Ảnh gửi AI" class="w-40 h-28 object-cover rounded-lg mb-2 border border-white/30" />` : ''}
+                <div>${isUser ? this.escapeHtml(msg.text) : this.renderSimpleMarkdown(msg.text)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (this.isAiLoading) {
+          wrap.innerHTML += `
+            <div class="flex justify-start">
+              <div class="bg-cream border border-cream-border rounded-2xl rounded-tl-sm px-3.5 py-2.5 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-terra typing-dot"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-terra typing-dot"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-terra typing-dot"></span>
+                <span class="text-[11px] font-semibold text-muted ml-1">URitage AI đang tra cứu...</span>
+              </div>
+            </div>
+          `;
+        }
+        this.scrollChatBottom();
+      }
+
+      scrollChatBottom() {
+        const wrap = document.getElementById('aiChatMessages');
+        if (wrap) wrap.scrollTop = wrap.scrollHeight;
+      }
+
+      handleAiFormSubmit(event) {
+        event.preventDefault();
+        const input = document.getElementById('aiChatInput');
+        const text = input.value.trim();
+        if (!text && !this.pendingAiImage) return;
+        input.value = '';
+
+        if (this.pendingAiImage) {
+          this.sendAiImageAnalysis(text);
+        } else {
+          this.sendAiMessage(text);
+        }
+      }
+
+      sendQuickPrompt(promptText) {
+        this.sendAiMessage(promptText);
+      }
+
+      askMenuByText() {
+        const input = document.getElementById('aiChatInput');
+        const dish = input.value.trim();
+        if (dish) {
+          input.value = '';
+          this.sendAiMessage(`Hãy dịch và giải thích món ăn / biển hiệu Hà Nội sau: "${dish}". Nêu rõ nguyên liệu chính, câu chuyện văn hóa và mức giá hợp lý tại Phố Cổ.`);
+        } else {
+          input.focus();
+          input.placeholder = 'Nhập tên món ăn (VD: Bún thang, Chả cá Lã Vọng)...';
+          this.showToast('Hãy gõ tên món ăn hoặc tải ảnh thực đơn lên!');
+        }
+      }
+
+      handleAiImageSelect(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          const parts = dataUrl.split(',');
+          const mimeMatch = parts[0].match(/:(.*?);/);
+          this.pendingAiImage = {
+            base64: parts[1],
+            mimeType: mimeMatch ? mimeMatch[1] : 'image/jpeg',
+            dataUrl
+          };
+          document.getElementById('aiImagePreview').src = dataUrl;
+          document.getElementById('aiImagePreviewWrap').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+      }
+
+      clearAiImage() {
+        this.pendingAiImage = null;
+        document.getElementById('aiImagePreviewWrap').classList.add('hidden');
+      }
+
+      sendAiImageAnalysis(customText = '') {
+        if (!this.pendingAiImage || this.isAiLoading) return;
+        const imgObj = this.pendingAiImage;
+        this.clearAiImage();
+        const prompt = customText || 'Hãy đọc ảnh thực đơn / biển hiệu tiếng Việt này, dịch và giải thích nguyên liệu, câu chuyện văn hóa Hà Nội cùng cảnh báo mức giá hợp lý để không bị chặt chém.';
+        this.sendAiMessage(prompt, imgObj);
+      }
+
+      async sendAiMessage(userText, imageObj = null) {
+        if (this.isAiLoading) return;
+
+        this.state.chatHistory.push({
+          role: 'user',
+          text: userText,
+          imagePreview: imageObj ? imageObj.dataUrl : null
+        });
+        this.isAiLoading = true;
+        document.getElementById('aiSendBtn').disabled = true;
+        this.renderChatMessages();
+
+        const recent = this.state.chatHistory.slice(-8);
+        const contents = recent.map((m, idx) => {
+          const isLast = idx === recent.length - 1;
+          const parts = [{ text: m.text }];
+          if (isLast && imageObj) {
+            parts.push({
+              inlineData: {
+                mimeType: imageObj.mimeType,
+                data: imageObj.base64
+              }
+            });
+          }
+          return { role: m.role === 'user' ? 'user' : 'model', parts };
+        });
+
+        const payload = {
+          contents,
+          systemInstruction: { parts: [{ text: URITAGE_SYSTEM_PROMPT }] }
+        };
+
+        try {
+          const replyText = await this.fetchGeminiWithBackoff(payload);
+          this.state.chatHistory.push({ role: 'model', text: replyText });
+        } catch (err) {
+          this.state.chatHistory.push({
+            role: 'model',
+            text: 'Kết nối tới **Gemini AI** đang tạm bận. Bạn hãy thử gửi lại sau vài giây, hoặc mở **Tab Hành trình** để xem ngay bản đồ và mẹo giá minh bạch của URitage™ nhé!'
+          });
+        } finally {
+          this.isAiLoading = false;
+          document.getElementById('aiSendBtn').disabled = false;
+          this.state.chatHistory = this.state.chatHistory.slice(-20).map(m => ({ role: m.role, text: m.text }));
+          this.saveState();
+          this.renderChatMessages();
+        }
+      }
+
+      async fetchGeminiWithBackoff(payload, maxRetries = 3) {
+        let delay = 1000;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const res = await fetch(GEMINI_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+              const data = await res.json();
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (text) return text;
+              throw new Error('Empty response');
+            }
+
+            if (attempt < maxRetries && (res.status === 429 || res.status >= 500)) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+            throw new Error(`HTTP ${res.status}`);
+          } catch (err) {
+            if (attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+            throw err;
+          }
+        }
+      }
+
+      clearChatHistory() {
+        this.state.chatHistory = this.getDefaultState().chatHistory;
+        this.saveState();
+        this.renderChatMessages();
+        this.showToast('Đã làm mới cuộc trò chuyện URitage AI Concierge.');
+      }
+
+      renderSimpleMarkdown(md) {
+        const safe = this.escapeHtml(md);
+        const lines = safe.split('\n');
+        let html = '';
+        let inList = false;
+
+        lines.forEach(line => {
+          const trimmed = line.trim();
+          const bolded = trimmed.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+          if (/^[-*•]\s+/.test(trimmed)) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += `<li>${bolded.replace(/^[-*•]\s+/, '')}</li>`;
+          } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            if (trimmed) html += `<p>${bolded}</p>`;
+          }
+        });
+        if (inList) html += '</ul>';
+        return html;
+      }
+
+      /* ==============================================================
+         TAB 4: URITAGE LOCALS (18+)
+      ============================================================== */
+      setLocalsSubTab(sub) {
+        this.localsSubTab = sub;
+        document.getElementById('localsPanel-find').classList.toggle('hidden', sub !== 'find');
+        document.getElementById('localsPanel-apply').classList.toggle('hidden', sub !== 'apply');
+
+        document.getElementById('localsSubBtn-find').className = sub === 'find'
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-moss text-cream shadow-sm transition'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-moss hover:text-moss-dark transition';
+        document.getElementById('localsSubBtn-apply').className = sub === 'apply'
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-moss text-cream shadow-sm transition'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-moss hover:text-moss-dark transition';
+      }
+
+      setBuddyFilter(type, value) {
+        this.buddyFilter[type] = value;
+        if (type === 'specialty') {
+          document.querySelectorAll('.bf-spec-btn').forEach(btn => {
+            const active = btn.getAttribute('data-bf-spec') === value;
+            btn.className = `bf-spec-btn px-2.5 py-1 rounded-lg text-[11px] shrink-0 transition ${active ? 'font-bold bg-moss text-cream' : 'font-semibold bg-moss-soft text-moss'}`;
+          });
+        } else {
+          document.querySelectorAll('.bf-lang-btn').forEach(btn => {
+            const active = btn.getAttribute('data-bf-lang') === value;
+            btn.className = `bf-lang-btn px-2.5 py-1 rounded-lg text-[11px] shrink-0 transition ${active ? 'font-bold bg-terra text-white' : 'font-semibold bg-cream border border-cream-border text-moss'}`;
+          });
+        }
+        this.renderBuddiesList();
+      }
+
+      renderLocalsTab() {
+        this.renderActiveBookings();
+        this.renderBuddiesList();
+        this.renderBuddyEntranceTest();
+      }
+
+      renderActiveBookings() {
+        const wrap = document.getElementById('activeBuddyBookingsContainer');
+        if (!this.state.buddyBookings.length) {
+          wrap.innerHTML = '';
+          return;
+        }
+        wrap.innerHTML = this.state.buddyBookings.map(b => `
+          <div class="bg-moss-soft border-2 border-moss rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase bg-moss text-cream px-2 py-0.5 rounded-md">Lịch hẹn đã xác nhận</span>
+              <span class="text-[10px] font-bold text-moss-dark">#${b.id}</span>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-sm text-moss-dark">Buddy: ${b.buddyName}</h4>
+              <p class="text-[11px] text-moss">${b.date} • Khung giờ công cộng: <strong>${b.slot}</strong> • ${b.guests} khách</p>
+              <p class="text-[11px] font-bold text-moss-dark mt-0.5">Phí trọn gói: ${b.total.toLocaleString('vi-VN')}đ (75% cho SV • 25% nền tảng)</p>
+            </div>
+            <div class="pt-2 border-t border-moss/20 grid grid-cols-2 gap-2">
+              <button onclick="app.checkinBuddySession('${b.id}')" class="${b.checkedIn ? 'bg-moss' : 'bg-moss-dark hover:bg-moss'} text-cream text-[11px] font-extrabold py-2 px-2 rounded-xl transition">
+                ${b.checkedIn ? '✓ Đã Check-in gặp mặt' : '📍 Check-in gặp mặt'}
+              </button>
+              <button onclick="app.triggerBuddySOS('${b.id}')" class="bg-terra hover:bg-terra-hover text-white text-[11px] font-extrabold py-2 px-2 rounded-xl transition">
+                🚨 SOS An toàn
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderBuddiesList() {
+        const wrap = document.getElementById('buddiesList');
+        const filtered = LOCAL_BUDDIES.filter(b => {
+          const matchSpec = this.buddyFilter.specialty === 'all' || b.specialty === this.buddyFilter.specialty;
+          const matchLang = this.buddyFilter.lang === 'all' || b.langCodes.includes(this.buddyFilter.lang);
+          return matchSpec && matchLang;
+        });
+
+        if (!filtered.length) {
+          wrap.innerHTML = `<div class="bg-white border border-cream-border rounded-2xl p-5 text-center text-xs text-muted">Không có Local Buddy khớp bộ lọc hiện tại.</div>`;
+          return;
+        }
+
+        wrap.innerHTML = filtered.map((b, idx) => `
+          <div class="bg-white border border-cream-border rounded-2xl p-3.5 shadow-sm space-y-2.5">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-2xl ${idx % 2 === 0 ? 'bg-moss text-cream' : 'bg-terra text-white'} font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                ${b.initials}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <h4 class="font-extrabold text-sm text-moss-dark truncate">${b.name}</h4>
+                  <span class="text-xs font-extrabold text-terra shrink-0">★ ${b.rating} <span class="text-[10px] text-muted font-medium">(${b.sessions})</span></span>
+                </div>
+                <p class="text-[11px] font-semibold text-muted leading-snug">${b.major}</p>
+                <div class="flex flex-wrap gap-1 mt-1.5">
+                  <span class="text-[9.5px] font-extrabold bg-moss-soft text-moss border border-moss/20 px-1.5 py-0.5 rounded-md">✓ SV 18+ Xác minh</span>
+                  <span class="text-[9.5px] font-bold bg-cream border border-cream-border text-moss-dark px-1.5 py-0.5 rounded-md">${b.langLabel}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-cream border border-cream-border rounded-xl p-2.5 text-[11px] space-y-1">
+              <div class="text-moss-dark font-bold">🗺️ Chuyên môn: ${b.specialtyLabel}</div>
+              <div class="text-[10.5px] text-muted">Minh bạch phí: <strong class="text-moss-dark">75% trực tiếp cho sinh viên</strong> • 25% phí nền tảng & bảo trợ an toàn.</div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <div>
+                <span class="text-sm font-extrabold text-terra">${b.price.toLocaleString('vi-VN')}đ</span>
+                <span class="text-[10px] text-muted font-medium"> / buổi ${b.duration} (1–3 khách)</span>
+              </div>
+              <button onclick="app.openBuddyBookingModal('${b.id}')" class="bg-terra hover:bg-terra-hover text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
+                Đặt lịch ngay
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      openBuddyBookingModal(buddyId) {
+        const buddy = LOCAL_BUDDIES.find(b => b.id === buddyId);
+        if (!buddy) return;
+        const today = new Date().toISOString().split('T')[0];
+
+        document.getElementById('buddyBookingContent').innerHTML = `
+          <div class="flex items-center justify-between border-b border-cream-border pb-2.5">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-terra">URitage Locals (18+)</span>
+              <h3 class="font-extrabold text-sm text-moss-dark">Đặt lịch cùng ${buddy.name}</h3>
+            </div>
+            <button onclick="app.closeModal('buddyBookingModal')" class="w-7 h-7 rounded-full bg-cream text-moss font-bold text-xs">✕</button>
+          </div>
+
+          <form onsubmit="app.confirmBuddyBooking(event, '${buddy.id}')" class="space-y-3">
+            <div>
+              <label class="text-[11px] font-bold text-moss-dark block mb-1">Ngày gặp mặt *</label>
+              <input id="bkDate" type="date" required value="${today}" class="w-full text-xs px-3 py-2 rounded-xl border border-cream-border outline-none" />
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-moss-dark block mb-1">Khung giờ an toàn công cộng *</label>
+              <select id="bkSlot" class="w-full text-xs px-3 py-2 rounded-xl border border-cream-border bg-white outline-none">
+                <option value="Sáng 8:30">Sáng 8:30 (3–4 tiếng)</option>
+                <option value="Chiều 14:00">Chiều 14:00 (3–4 tiếng)</option>
+                <option value="Tối sớm 17:30">Tối sớm 17:30 (Phố cổ đông đúc)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-moss-dark block mb-1">Số khách trong nhóm</label>
+              <select id="bkGuests" class="w-full text-xs px-3 py-2 rounded-xl border border-cream-border bg-white outline-none">
+                <option value="1">1 khách (Đi 1 mình)</option>
+                <option value="2">2 khách</option>
+                <option value="3">3 khách</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-moss-dark block mb-1">Mong muốn / lưu ý dị ứng đồ ăn</label>
+              <textarea id="bkNote" rows="2" placeholder="VD: Muốn khám phá phố Lãn Ông & ăn bún chả không lạc..." class="w-full text-xs px-3 py-2 rounded-xl border border-cream-border outline-none"></textarea>
+            </div>
+
+            <div class="bg-terra-soft border border-terra/25 rounded-xl p-2.5 text-[11px] space-y-0.5">
+              <div class="flex justify-between font-extrabold text-moss-dark">
+                <span>Tổng thanh toán (VietQR Demo):</span>
+                <span class="text-terra">${buddy.price.toLocaleString('vi-VN')}đ</span>
+              </div>
+              <div class="text-[10px] text-muted">• Sinh viên nhận: ${Math.round(buddy.price * 0.75).toLocaleString('vi-VN')}đ (75%) • Nền tảng & An toàn: ${Math.round(buddy.price * 0.25).toLocaleString('vi-VN')}đ (25%)</div>
+            </div>
+
+            <button type="submit" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-3 rounded-xl shadow transition">
+              ✓ Xác nhận đặt lịch & Thanh toán (Demo)
+            </button>
+          </form>
+        `;
+        document.getElementById('buddyBookingModal').classList.remove('hidden');
+      }
+
+      confirmBuddyBooking(event, buddyId) {
+        event.preventDefault();
+        const buddy = LOCAL_BUDDIES.find(b => b.id === buddyId);
+        if (!buddy) return;
+
+        const booking = {
+          id: `URT-LC-${Math.floor(1000 + Math.random() * 9000)}`,
+          buddyId: buddy.id,
+          buddyName: buddy.name,
+          date: document.getElementById('bkDate').value,
+          slot: document.getElementById('bkSlot').value,
+          guests: document.getElementById('bkGuests').value,
+          note: document.getElementById('bkNote').value.trim(),
+          total: buddy.price,
+          checkedIn: false
+        };
+
+        this.state.buddyBookings.unshift(booking);
+        this.state.points += 40;
+        this.saveState();
+        this.closeModal('buddyBookingModal');
+        this.renderHeader();
+        this.renderActiveBookings();
+        this.renderJournalTab();
+        this.showToast(`🤝 Đã đặt lịch thành công cùng ${buddy.name}! (+40 điểm)`);
+      }
+
+      checkinBuddySession(bookingId) {
+        const bk = this.state.buddyBookings.find(b => b.id === bookingId);
+        if (!bk) return;
+        bk.checkedIn = true;
+        this.saveState();
+        this.renderActiveBookings();
+        this.showToast('📍 Đã Check-in bắt đầu gặp mặt! Hệ thống đang bảo trợ an toàn.');
+      }
+
+      triggerBuddySOS(bookingId) {
+        const bk = this.state.buddyBookings.find(b => b.id === bookingId);
+        this.showGenericModal(`
+          <div class="w-12 h-12 rounded-2xl bg-terra-soft text-terra flex items-center justify-center mx-auto text-2xl">🚨</div>
+          <h3 class="font-extrabold text-sm text-terra">Trung Tâm An Toàn URitage™ (SOS)</h3>
+          <p class="text-xs text-moss-dark leading-relaxed">
+            Đã kích hoạt cảnh báo cho phiên <strong>#${bk?.id || ''}</strong>. Tọa độ GPS trực tiếp sẵn sàng gửi về Ban điều phối URitage 24/7 và đường dây nóng 113.
+          </p>
+          <button onclick="app.closeModal('genericModal'); app.showToast('🚨 Đã chia sẻ tọa độ trực tiếp tới Ban điều phối URitage™!');" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-2.5 rounded-xl">
+            Gửi vị trí khẩn cấp ngay
+          </button>
+          <button onclick="app.closeModal('genericModal')" class="w-full text-xs font-bold text-muted py-1">Hủy (Thử nghiệm)</button>
+        `);
+      }
+
+      renderBuddyEntranceTest() {
+        const wrap = document.getElementById('buddyTestQuestions');
+        if (!wrap || wrap.children.length > 0) return;
+
+        wrap.innerHTML = BUDDY_ENTRANCE_TEST.map((q, idx) => `
+          <div class="bg-cream border border-cream-border rounded-xl p-3 space-y-2">
+            <span class="text-[10px] font-extrabold text-terra uppercase">${q.category}</span>
+            <p class="text-xs font-bold text-moss-dark leading-snug">Câu ${idx + 1}: ${q.question}</p>
+            <div class="space-y-1.5">
+              ${q.options.map((opt, oIdx) => `
+                <label class="flex items-start gap-2 bg-white border border-cream-border rounded-lg p-2 cursor-pointer hover:border-terra">
+                  <input type="radio" name="btest_${q.id}" value="${oIdx}" required class="mt-0.5 accent-[#C55928] shrink-0" />
+                  <span class="text-[11px] text-moss-dark leading-snug">${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      submitBuddyApplication(event) {
+        event.preventDefault();
+        const name = document.getElementById('applyName').value.trim();
+        const school = document.getElementById('applySchool').value.trim();
+
+        let score = 0;
+        BUDDY_ENTRANCE_TEST.forEach(q => {
+          const checked = document.querySelector(`input[name="btest_${q.id}"]:checked`);
+          if (checked && Number(checked.value) === q.correct) score++;
+        });
+
+        const passed = score >= 3;
+        const candidateId = `URT-BDY-${Math.floor(1000 + Math.random() * 9000)}`;
+        const resultEl = document.getElementById('buddyApplyResult');
+        resultEl.classList.remove('hidden');
+
+        if (passed) {
+          resultEl.innerHTML = `
+            <div class="bg-moss-soft border-2 border-moss rounded-2xl p-4 space-y-2 anim-slide-up">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold bg-moss text-cream px-2 py-0.5 rounded-md">✓ ĐẠT DUYỆT ĐẦU VÀO (${score}/4)</span>
+                <span class="text-xs font-extrabold text-moss-dark">${candidateId}</span>
+              </div>
+              <h4 class="font-extrabold text-sm text-moss-dark">Chúc mừng ${this.escapeHtml(name)} (${this.escapeHtml(school)})!</h4>
+              <p class="text-xs text-moss leading-relaxed">
+                Bạn đã được cấp huy hiệu <strong>Ứng viên Đạt Chuẩn URitage Locals</strong> (Miễn phí 100%). Mời bạn mang CCCD & Thẻ sinh viên tới buổi xác minh trực tiếp tại Phố Cổ tuần này.
+              </p>
+            </div>
+          `;
+          this.showToast(`🎉 Đạt ${score}/4! Đã cấp huy hiệu duyệt ${candidateId}`);
+        } else {
+          resultEl.innerHTML = `
+            <div class="bg-terra-soft border border-terra/40 rounded-2xl p-4 space-y-2 anim-slide-up">
+              <span class="text-[10px] font-extrabold bg-terra text-white px-2 py-0.5 rounded-md">CHƯA ĐẠT (${score}/4 • Cần từ 3/4)</span>
+              <h4 class="font-extrabold text-sm text-moss-dark">Thử lại miễn phí ngay nhé ${this.escapeHtml(name)}!</h4>
+              <p class="text-xs text-muted leading-relaxed">
+                Hãy xem lại thông tin về Hội quán Phúc Kiến (40 Lãn Ông) và Luật Du lịch 2017 rồi làm lại bài test bất cứ lúc nào.
+              </p>
+            </div>
+          `;
+          this.showToast(`Điểm số ${score}/4 — Bạn có thể thi lại miễn phí ngay.`);
+        }
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      /* ==============================================================
+         TAB 5: NHẬT KÝ HÀNH TRÌNH (DIGITAL SCRAPBOOK) & ĐỔI QUÀ B2B
+      ============================================================== */
+      setJournalSubTab(sub) {
+        this.journalSubTab = sub;
+        document.getElementById('journalPanel-scrapbook').classList.toggle('hidden', sub !== 'scrapbook');
+        document.getElementById('journalPanel-rewards').classList.toggle('hidden', sub !== 'rewards');
+
+        document.getElementById('journalSubBtn-scrapbook').className = sub === 'scrapbook'
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-moss text-cream shadow-sm transition'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-moss hover:text-moss-dark transition';
+        document.getElementById('journalSubBtn-rewards').className = sub === 'rewards'
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-moss text-cream shadow-sm transition'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-moss hover:text-moss-dark transition';
+      }
+
+      renderJournalTab() {
+        const checkedStops = MVP_STOPS.filter(s => this.state.stopsProgress[s.id]?.checkedIn);
+        let totalTags = 0;
+        checkedStops.forEach(s => { totalTags += (this.state.stopsProgress[s.id]?.tags?.length || 0); });
+
+        document.getElementById('sbStopsCount').textContent = `${checkedStops.length}/5`;
+        document.getElementById('sbPointsCount').textContent = this.state.points;
+        document.getElementById('sbTagsCount').textContent = totalTags;
+
+        // 1. Bưu thiếp Nhật ký hành trình mang Logo chính thức URitage™
+        const sbWrap = document.getElementById('scrapbookCardsList');
+        if (!checkedStops.length) {
+          sbWrap.innerHTML = `
+            <div class="bg-white border border-cream-border rounded-2xl p-6 text-center space-y-2.5 shadow-sm">
+              <div class="flex justify-center">${createUritageLogoSvg(28, false)}</div>
+              <h4 class="font-extrabold text-sm text-moss-dark">Chưa có Bưu thiếp Hành trình</h4>
+              <p class="text-xs text-muted">Hãy Check-in tại các chặng Phố Cổ ở Tab Hành trình để tự động xuất bộ bưu thiếp di sản mang dấu ấn của riêng bạn.</p>
+              <button onclick="app.showTab('active')" class="bg-terra hover:bg-terra-hover text-white text-xs font-extrabold px-4 py-2 rounded-xl">Check-in Chặng 1 ngay</button>
+            </div>
+          `;
+        } else {
+          sbWrap.innerHTML = checkedStops.map(s => {
+            const p = this.state.stopsProgress[s.id];
+            const mediaHtml = p.photoDataUrl
+              ? `<img src="${p.photoDataUrl}" alt="${s.shortName}" class="w-full h-36 object-cover rounded-xl border border-cream-border" />`
+              : `<div class="w-full h-32 rounded-xl bg-white border border-moss/20 flex flex-col items-center justify-center p-3 text-center">
+                   <svg class="w-9 h-9 text-terra mb-1.5" viewBox="0 0 100 100" fill="currentColor">
+                     <path d="M56 6 L64 38 L96 46 L64 56 L54 90 L44 58 L10 50 L44 40 Z" transform="rotate(-12 50 50)"/>
+                   </svg>
+                   <span class="text-[11px] font-extrabold text-moss-dark">Bưu Thiếp Ký Họa Di Sản • ${s.shortName}</span>
+                 </div>`;
+
+            return `
+              <div class="bg-cream border-2 border-moss/30 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between border-b border-cream-border pb-2">
+                  <div>${createUritageLogoSvg(20, false)}</div>
+                  <span class="text-xs font-extrabold text-terra">${'★'.repeat(p.rating || 5)}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold bg-moss text-cream px-2 py-0.5 rounded-md">CHẶNG ${s.id}</span>
+                  <h4 class="font-extrabold text-xs text-moss-dark truncate">${s.title}</h4>
+                </div>
+                ${mediaHtml}
+                <div class="flex flex-wrap gap-1">
+                  ${(p.tags || []).map(t => `<span class="text-[10px] font-bold bg-moss-soft text-moss px-2 py-0.5 rounded-md">${t}</span>`).join('')}
+                </div>
+                ${p.note ? `<p class="text-xs italic text-moss-dark bg-white border border-cream-border rounded-xl p-2.5">"${this.escapeHtml(p.note)}"</p>` : ''}
+                <div class="flex items-center justify-between text-[10px] text-muted pt-1 border-t border-cream-border">
+                  <span>📍 ${s.shortName}, Hà Nội</span>
+                  <span class="font-extrabold text-terra">#URitageHanoi</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // 2. Ví điểm & Chứng nhận & Quà B2B
+        document.getElementById('walletPointsValue').textContent = this.state.points;
+        document.getElementById('certProgressText').textContent = `${checkedStops.length}/5 chặng`;
+        document.getElementById('certProgressBar').style.width = `${(checkedStops.length / 5) * 100}%`;
+        document.getElementById('viewCertBtn').classList.toggle('hidden', checkedStops.length < 5);
+
+        document.getElementById('rewardsCatalogList').innerHTML = REWARDS_CATALOG.map(r => {
+          const affordable = this.state.points >= r.points;
+          return `
+            <div class="bg-white border border-cream-border rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <span class="text-[10px] font-extrabold text-moss bg-moss-soft px-2 py-0.5 rounded-md inline-block">${r.partner}</span>
+                <h4 class="font-extrabold text-xs text-moss-dark leading-snug">${r.title}</h4>
+                <p class="text-[11px] text-muted leading-snug">${r.desc}</p>
+              </div>
+              <div class="text-right shrink-0 space-y-1.5">
+                <div class="text-xs font-extrabold text-terra">★ ${r.points}đ</div>
+                <button onclick="app.redeemReward('${r.id}')" ${!affordable ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${affordable ? 'bg-terra hover:bg-terra-hover text-white shadow-sm' : 'bg-cream-subtle text-muted/50 cursor-not-allowed'}">
+                  Đổi quà
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const redeemedWrap = document.getElementById('redeemedVouchersList');
+        if (!this.state.redeemedRewards.length) {
+          redeemedWrap.innerHTML = `<p class="text-xs text-muted italic">Chưa có mã quà đối tác nào được đổi.</p>`;
+        } else {
+          redeemedWrap.innerHTML = this.state.redeemedRewards.map(v => `
+            <div class="bg-moss-soft border border-moss/30 rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-moss-dark truncate">${v.title}</div>
+                <div class="text-[10px] font-bold text-terra">Mã đối soát: ${v.code}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="app.openVoucherQRModal('${v.code}')" class="bg-moss text-cream text-[10px] font-bold px-2.5 py-1.5 rounded-lg">Mã QR</button>
+                <a href="https://www.google.com/maps/search/?api=1&query=${v.mapsQuery}" target="_blank" class="bg-terra text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg">Maps</a>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      copyScrapbookShare() {
+        const checkedCount = MVP_STOPS.filter(s => this.state.stopsProgress[s.id]?.checkedIn).length;
+        const shareText = `Mình vừa tự khám phá ${checkedCount}/5 chặng Di sản Phố Cổ Hà Nội cùng URitage™ và tích lũy ${this.state.points} điểm thưởng! #URitageHanoi #PhoCoHaNoi`;
+        this.copyTextSafe(shareText);
+        this.showToast('📋 Đã sao chép bài chia sẻ kèm hashtag #URitageHanoi!');
+      }
+
+      copyTextSafe(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(textarea);
+      }
+
+      redeemReward(rewardId) {
+        const reward = REWARDS_CATALOG.find(r => r.id === rewardId);
+        if (!reward || this.state.points < reward.points) return;
+
+        this.state.points -= reward.points;
+        const code = `URT-HN-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+        this.state.redeemedRewards.unshift({
+          code,
+          title: reward.title,
+          partner: reward.partner,
+          mapsQuery: reward.mapsQuery,
+          date: new Date().toLocaleDateString('vi-VN')
+        });
+        this.saveState();
+        this.renderHeader();
+        this.renderJournalTab();
+        this.openVoucherQRModal(code);
+        this.showToast(`🎁 Đã đổi thành công "${reward.title}"!`);
+      }
+
+      openVoucherQRModal(code) {
+        const v = this.state.redeemedRewards.find(x => x.code === code);
+        if (!v) return;
+        this.showGenericModal(`
+          <span class="inline-block text-[10px] font-extrabold bg-moss-soft text-moss px-2.5 py-0.5 rounded-full">Voucher Quà Đối Tác B2B</span>
+          <h3 class="font-extrabold text-sm text-moss-dark">${v.title}</h3>
+          <p class="text-[11px] text-muted">${v.partner}</p>
+          <div class="bg-cream border border-cream-border rounded-2xl p-3 inline-block">
+            <svg class="w-36 h-36 mx-auto" viewBox="0 0 100 100">
+              <rect width="100" height="100" fill="#FFFFFF"/>
+              <rect x="6" y="6" width="24" height="24" fill="#385127"/>
+              <rect x="10" y="10" width="16" height="16" fill="#FFFFFF"/>
+              <rect x="13" y="13" width="10" height="10" fill="#C55928"/>
+              <rect x="70" y="6" width="24" height="24" fill="#385127"/>
+              <rect x="74" y="10" width="16" height="16" fill="#FFFFFF"/>
+              <rect x="77" y="13" width="10" height="10" fill="#C55928"/>
+              <rect x="6" y="70" width="24" height="24" fill="#385127"/>
+              <rect x="10" y="74" width="16" height="16" fill="#FFFFFF"/>
+              <rect x="13" y="77" width="10" height="10" fill="#C55928"/>
+              <rect x="38" y="36" width="24" height="24" fill="#C55928"/>
+              <rect x="42" y="12" width="16" height="10" fill="#385127"/>
+              <rect x="38" y="74" width="24" height="12" fill="#385127"/>
+              <rect x="72" y="42" width="16" height="16" fill="#385127"/>
+            </svg>
+            <div class="text-xs font-extrabold text-moss-dark mt-1.5 tracking-wider">${v.code}</div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=${v.mapsQuery}" target="_blank" class="w-full bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow">
+            📍 Chỉ đường Google Maps tới quán
+          </a>
+          <button onclick="app.closeModal('genericModal')" class="w-full text-xs font-bold text-muted py-1">Đóng</button>
+        `);
+      }
+
+      openCertificateModal() {
+        const userName = this.state.user.loggedIn ? this.state.user.name : 'Nhà Khám Phá Tự Túc';
+        this.showGenericModal(`
+          <div class="bg-moss text-cream border-2 border-terra rounded-2xl p-4 space-y-2.5">
+            <div class="flex justify-center">${createUritageLogoSvg(28, true)}</div>
+            <span class="inline-block text-[9.5px] font-extrabold uppercase tracking-widest text-[#F59E6C]">Chứng Nhận Điện Tử Chính Thức</span>
+            <h3 class="font-extrabold text-base text-white">NGƯỜI KỂ CHUYỆN HÀ NỘI</h3>
+            <p class="text-[11px] text-cream/80">Trân trọng trao tặng</p>
+            <div class="text-base font-extrabold text-white bg-terra/90 py-1 px-3 rounded-xl inline-block">${this.escapeHtml(userName)}</div>
+            <p class="text-[11px] text-cream/90 leading-relaxed">Đã hoàn thành trọn vẹn 5/5 chặng Di sản & Ẩm thực tuyến MVP "Dấu ấn Phố Nghề & Vị Xưa Hà Nội".</p>
+            <div class="text-[10px] font-bold text-cream/65 pt-1">URitage™ Hanoi • 2026</div>
+          </div>
+          <button onclick="app.closeModal('genericModal')" class="w-full bg-moss hover:bg-moss-dark text-cream font-extrabold text-xs py-2.5 rounded-xl">Đóng</button>
+        `);
+      }
+
+      /* ==============================================================
+         ĐĂNG NHẬP NHANH OAUTH (GOOGLE / FACEBOOK) & RESET DEMO
+      ============================================================== */
+      openAuthModal() {
+        const content = document.getElementById('authModalContent');
+        if (this.state.user.loggedIn) {
+          content.innerHTML = `
+            <div class="flex items-center justify-between border-b border-cream-border pb-3">
+              <div>${createUritageLogoSvg(24, false)}</div>
+              <button onclick="app.closeModal('authModal')" class="w-7 h-7 rounded-full bg-white border border-cream-border text-moss font-bold text-xs">✕</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-terra text-white font-extrabold text-lg flex items-center justify-center">${this.state.user.avatarText}</div>
+              <div>
+                <h3 class="font-extrabold text-base text-moss-dark">${this.escapeHtml(this.state.user.name)}</h3>
+                <p class="text-xs text-muted">${this.escapeHtml(this.state.user.email)} • ${this.state.user.provider.toUpperCase()}</p>
+              </div>
+            </div>
+            <div class="bg-white border border-cream-border rounded-xl p-3 text-xs space-y-1.5">
+              <div class="flex justify-between"><span class="text-muted">Điểm thưởng URitage™:</span><strong class="text-terra">${this.state.points} điểm</strong></div>
+              <div class="flex justify-between"><span class="text-muted">Xuất phát:</span><strong class="text-moss-dark truncate max-w-[165px]">${this.escapeHtml(this.state.prefs.origin)}</strong></div>
+            </div>
+            <button onclick="app.logout()" class="w-full bg-terra-soft hover:bg-terra hover:text-white text-terra font-extrabold text-xs py-2.5 rounded-xl transition">Đăng xuất tài khoản</button>
+          `;
+        } else {
+          content.innerHTML = `
+            <div class="text-center space-y-1.5">
+              <div class="flex justify-center">${createUritageLogoSvg(32, false)}</div>
+              <h3 class="font-extrabold text-base text-moss-dark">Đăng nhập nhanh tài khoản</h3>
+              <p class="text-xs text-muted">Lưu trữ Nhật ký #URitageHanoi, điểm thưởng & lịch đặt Locals</p>
+            </div>
+            <div class="space-y-2.5">
+              <button onclick="app.mockOAuthLogin('google')" class="w-full flex items-center justify-center gap-2.5 bg-white border border-cream-border hover:bg-moss-soft text-moss-dark font-bold text-xs py-3 rounded-xl shadow-sm transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+                Tiếp tục với Google (OAuth Demo)
+              </button>
+              <button onclick="app.mockOAuthLogin('facebook')" class="w-full flex items-center justify-center gap-2.5 bg-moss hover:bg-moss-dark text-cream font-bold text-xs py-3 rounded-xl shadow-sm transition">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Tiếp tục với Facebook (OAuth Demo)
+              </button>
+            </div>
+            <button onclick="app.closeModal('authModal')" class="w-full text-xs font-bold text-muted py-1">Để sau</button>
+          `;
+        }
+        document.getElementById('authModal').classList.remove('hidden');
+      }
+
+      mockOAuthLogin(provider) {
+        this.state.user = provider === 'google'
+          ? { loggedIn: true, name: 'Trần Minh Quân', email: 'minhquan.travel@gmail.com', provider: 'google', avatarText: 'Q' }
+          : { loggedIn: true, name: 'Nguyễn Thảo Linh', email: 'thaolinh.fb@facebook.com', provider: 'facebook', avatarText: 'L' };
+        this.saveState();
+        this.closeModal('authModal');
+        this.renderHeader();
+        this.showToast(`✅ Đã đăng nhập URitage™ bằng ${provider.toUpperCase()}!`);
+      }
+
+      logout() {
+        this.state.user = this.getDefaultState().user;
+        this.saveState();
+        this.closeModal('authModal');
+        this.renderHeader();
+        this.showToast('Đã đăng xuất tài khoản.');
+      }
+
+      openResetConfirm() {
+        this.showGenericModal(`
+          <h3 class="font-extrabold text-sm text-moss-dark">Đặt lại dữ liệu Demo?</h3>
+          <p class="text-xs text-muted leading-relaxed">Toàn bộ tiến độ chặng, điểm thưởng, lịch hẹn Locals, quà đã đổi và chat sẽ quay về trạng thái ban đầu.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="app.closeModal('genericModal')" class="bg-cream text-moss font-bold text-xs py-2.5 rounded-xl border border-cream-border">Hủy</button>
+            <button onclick="app.confirmResetDemo()" class="bg-terra hover:bg-terra-hover text-white font-extrabold text-xs py-2.5 rounded-xl">Đặt lại ngay</button>
+          </div>
+        `);
+      }
+
+      confirmResetDemo() {
+        this.stopAudio();
+        localStorage.removeItem(this.STORAGE_KEY);
+        this.state = this.getDefaultState();
+        this.selectedStopId = 1;
+        this.closeModal('genericModal');
+        this.renderAll();
+        this.showTab('explore');
+        this.showToast('🔄 Đã đặt lại toàn bộ dữ liệu Demo URitage™!');
+      }
+
+      /* ==============================================================
+         MODAL & TOAST TIỆN ÍCH
+      ============================================================== */
+      showGenericModal(innerHtml) {
+        document.getElementById('genericModalContent').innerHTML = innerHtml;
+        document.getElementById('genericModal').classList.remove('hidden');
+      }
+
+      closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'bg-moss-dark/95 backdrop-blur-md text-cream text-xs font-bold px-3.5 py-2.5 rounded-2xl shadow-xl border border-terra/40 flex items-center justify-between gap-2 pointer-events-auto anim-slide-up';
+        toast.innerHTML = `
+          <span>${message}</span>
+          <button onclick="this.parentElement.remove()" class="text-cream/70 hover:text-white text-xs">✕</button>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => { if (toast.parentElement) toast.remove(); }, 3400);
+      }
+
+      escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    }
+
+    // KHỞI CHẠY ỨNG DỤNG SAU KHI DOM SẴN SÀNG
+    let app;
+    window.onload = function () {
+      app = new UritageApp();
+      window.app = app;
+      app.init();
+    };
+  </script>
+</body>
+</html>
